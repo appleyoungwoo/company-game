@@ -1,0 +1,4633 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="기술 회사를 꾸리고, 제품을 만들고, 분기마다 다음 수를 정하는 경영 게임.">
+  <title>NOVA SYSTEMS — 회사 운영</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --page: #111827;
+  --panel: #1b2635;
+  --panel-raised: #263547;
+  --panel-deep: #141e2c;
+  --line: #374557;
+  --line-bright: #506176;
+  --text: #edf1f3;
+  --muted: #b6c0cb;
+  --quiet: #96a4b3;
+  --cyan: #77b5c2;
+  --cyan-soft: #c7dfe3;
+  --yellow: #c9b57a;
+  --yellow-soft: #dfcc91;
+  --green: #70b790;
+  --red: #d78b84;
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  color: var(--text);
+  background: var(--page);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--page);
+  color: var(--text);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  width: min(100% - 44px, 1480px);
+  margin: 0 auto;
+  padding: 18px 0 28px;
+}
+
+.masthead,
+.masthead-actions,
+.brand,
+.quarter-strip,
+.quarter-stamp,
+.panel-heading,
+.signal-header,
+.choice-heading,
+.meter-heading {
+  display: flex;
+  align-items: center;
+}
+
+.masthead {
+  min-height: 52px;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 13px;
+}
+
+.brand {
+  gap: 11px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.brand-copy {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.brand-copy strong {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.brand-copy small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.masthead-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nav-link,
+.utility-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+  padding: 0 12px;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.nav-link:hover,
+.utility-button:hover {
+  border-color: var(--cyan);
+  background: var(--panel-raised);
+}
+
+.reset-button {
+  color: var(--yellow-soft);
+}
+
+.game-shell {
+  padding-top: 21px;
+}
+
+.identity-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.identity-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+}
+
+.identity-heading strong {
+  font-size: 12px;
+}
+
+.identity-heading span {
+  color: var(--quiet);
+  font-size: 10px;
+}
+
+.identity-strip label {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.identity-strip input {
+  min-width: 0;
+  height: 40px;
+  border: 1px solid var(--line-bright);
+  border-radius: 0;
+  background: var(--panel);
+  padding: 0 9px;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.identity-strip input:focus {
+  border-color: var(--cyan);
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+.profile-button {
+  min-height: 44px;
+  border: 1px solid var(--cyan);
+  background: var(--panel-raised);
+  padding: 0 12px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-button:hover {
+  background: var(--line);
+}
+
+.intro-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 17px;
+}
+
+.intro-row h1 {
+  max-width: 820px;
+  margin: 0;
+  font-size: clamp(23px, 2.5vw, 30px);
+  line-height: 1.22;
+  letter-spacing: -0.055em;
+}
+
+.intro-row p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.intro-row .save-status {
+  flex: 0 0 auto;
+  max-width: 240px;
+  margin: 0 0 3px;
+  color: var(--cyan-soft);
+  font-size: 11px;
+  text-align: right;
+}
+
+.quarter-strip {
+  min-height: 50px;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 8px 13px;
+  margin-bottom: 12px;
+}
+
+.quarter-stamp {
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.quarter-stamp strong {
+  border-left: 1px solid var(--line-bright);
+  padding-left: 10px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.status-light,
+.signal-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--green);
+  border: 1px solid var(--page);
+}
+
+.quarter-strip p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.quarter-strip p strong {
+  color: var(--yellow-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.quarter-strip p span {
+  color: var(--quiet);
+}
+
+.quarter-strip .sandbox-note {
+  margin-left: auto;
+  color: var(--quiet);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(215px, 0.76fr) minmax(390px, 1.55fr) minmax(235px, 0.82fr);
+  align-items: stretch;
+  gap: 12px;
+}
+
+.instrument-panel,
+.decision-console {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.instrument-panel {
+  padding: 15px 15px 14px;
+}
+
+.panel-heading {
+  min-height: 25px;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: -0.025em;
+}
+
+.panel-code {
+  color: var(--quiet);
+  font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.metric-block {
+  display: grid;
+  gap: 3px;
+  padding: 13px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.metric-label,
+.meter-heading span {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cash-readout strong,
+.value-readout strong {
+  font-size: clamp(23px, 2.2vw, 29px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+}
+
+.cash-readout strong {
+  color: var(--yellow-soft);
+}
+
+.value-readout strong {
+  color: var(--cyan-soft);
+}
+
+.metric-block small {
+  color: var(--quiet);
+  font-size: 10px;
+}
+
+.value-readout {
+  padding-bottom: 8px;
+}
+
+.trajectory-chart {
+  width: 100%;
+  height: 86px;
+  overflow: visible;
+  margin: 4px 0 -3px;
+}
+
+.chart-grid {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+
+.chart-line {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+  stroke-linecap: square;
+  stroke-linejoin: round;
+}
+
+.chart-point {
+  fill: var(--yellow);
+  stroke: var(--page);
+  stroke-width: 2;
+}
+
+.meter-block {
+  padding-top: 13px;
+}
+
+.meter-heading {
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.meter-heading strong {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-track,
+.division-track {
+  height: 7px;
+  overflow: hidden;
+  border: 1px solid var(--line-bright);
+  background: var(--page);
+}
+
+.meter-track span,
+.division-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--cyan);
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left center;
+  transition: transform 280ms ease-out;
+}
+
+.morale-track span {
+  background: var(--yellow);
+}
+
+.metric-footnote,
+.portfolio-footnote {
+  border-top: 1px solid var(--line);
+  margin: 14px 0 0;
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.decision-console {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 452px;
+  background: var(--panel);
+  padding: 18px 19px 14px;
+}
+
+.signal-header {
+  min-height: 25px;
+  gap: 9px;
+  color: var(--cyan-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.signal-dot {
+  background: var(--yellow);
+  border: 1px solid var(--page);
+}
+
+.signal-quarter {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.briefing-copy {
+  min-height: 147px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0 17px;
+}
+
+.briefing-copy h2 {
+  max-width: 700px;
+  margin: 0;
+  font-size: clamp(23px, 2.3vw, 31px);
+  line-height: 1.25;
+  letter-spacing: -0.055em;
+}
+
+.briefing-copy p {
+  max-width: 65ch;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.choice-heading {
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 15px 0 9px;
+}
+
+.choice-heading h3 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.choice-heading span {
+  color: var(--quiet);
+  font-size: 10px;
+  text-align: right;
+}
+
+.decision-options {
+  display: grid;
+  gap: 4px;
+}
+
+.decision-options[hidden] {
+  display: none;
+}
+
+.choice-button {
+  width: 100%;
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: 29px minmax(0, 1fr) 12px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--line);
+  background: var(--panel-deep);
+  padding: 9px 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.choice-button:hover {
+  border-color: var(--cyan);
+  background: var(--panel-raised);
+}
+
+.choice-number {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 0;
+  color: var(--quiet);
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.choice-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.choice-copy strong {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.choice-copy small {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.choice-arrow {
+  color: var(--quiet);
+  font-size: 18px;
+  text-align: right;
+}
+
+.decision-result {
+  min-height: 31px;
+  margin: auto 0 0;
+  border-top: 1px solid var(--line);
+  padding: 9px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.story-thread {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 9px;
+}
+
+.story-thread-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.story-thread-heading h3 {
+  margin: 0;
+  font-size: 11px;
+}
+
+.story-thread-heading span,
+.story-thread-status,
+.empty-story-note {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.story-thread-status {
+  margin: 5px 0 0;
+  color: var(--cyan-soft);
+}
+
+.story-thread-log {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 7px 0 0;
+  padding: 0;
+}
+
+.story-thread-log li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}
+
+.story-note-quarter {
+  color: var(--quiet);
+  font-size: 9px;
+}
+
+.story-note-detail {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.story-note-detail strong {
+  color: var(--text);
+  font-size: 10px;
+}
+
+.story-note-detail span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.empty-story-note {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 6px 0 0;
+}
+
+.game-over-panel {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+  border-top: 1px solid var(--red);
+  margin-top: 14px;
+  padding-top: 13px;
+}
+
+.game-over-panel[hidden] {
+  display: none;
+}
+
+.game-over-panel h3,
+.game-over-panel p {
+  margin: 0;
+}
+
+.game-over-panel h3 {
+  color: var(--red);
+  font-size: 17px;
+}
+
+.game-over-panel p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.restart-game-button {
+  min-height: 42px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-raised);
+  padding: 0 12px;
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.restart-game-button:hover {
+  border-color: var(--cyan);
+  background: var(--line);
+}
+
+.panel-intro {
+  margin: 11px 0 10px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.division-list,
+.milestone-list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.division-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  padding: 13px 0 12px;
+}
+
+.division-row > div:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.division-row strong {
+  font-size: 12px;
+}
+
+.division-row span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.division-score {
+  color: var(--cyan-soft);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.division-track {
+  grid-column: 1 / -1;
+  height: 5px;
+}
+
+.division-row:nth-child(even) .division-track span {
+  background: var(--yellow);
+}
+
+.portfolio-footnote {
+  margin-top: 12px;
+}
+
+.market-panel {
+  margin-top: 12px;
+}
+
+.market-title-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.market-disclaimer {
+  color: var(--yellow-soft);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.issuer-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.issuer-strip > div {
+  display: grid;
+  gap: 4px;
+}
+
+.issuer-strip span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.issuer-strip small {
+  color: var(--quiet);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.issuer-strip small[data-direction="up"] {
+  color: var(--green);
+}
+
+.issuer-strip small[data-direction="down"] {
+  color: var(--red);
+}
+
+.issuer-strip strong {
+  overflow-wrap: anywhere;
+  color: var(--cyan-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.issuer-strip > div:first-child strong {
+  color: var(--text);
+}
+
+.market-status {
+  min-height: 18px;
+  margin: 4px 0 7px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.product-studio {
+  margin-top: 12px;
+}
+
+.product-heading-group {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.product-intro {
+  max-width: 76ch;
+  margin: 11px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.product-form {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.2fr) minmax(145px, 1fr) minmax(145px, 1fr) auto;
+  align-items: end;
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.product-form label {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.product-form input,
+.product-form select {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+  border: 1px solid var(--line-bright);
+  border-radius: 0;
+  background: var(--panel-deep);
+  padding: 0 9px;
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+}
+
+.product-form input:focus,
+.product-form select:focus {
+  border-color: var(--cyan);
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+.product-brief {
+  margin: 10px 0 8px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+
+.product-brief h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+  font-size: 11px;
+}
+
+.product-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px 14px;
+  margin: 0;
+}
+
+.product-brief-grid > div {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+.product-brief-grid dt {
+  margin-bottom: 4px;
+  color: var(--cyan-soft);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.product-brief-grid dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.product-brief-market dd {
+  color: var(--yellow-soft);
+  font-weight: 700;
+}
+
+.product-brief-market p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.product-focus-summary {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.product-data-note {
+  margin: 4px 0 0;
+  color: var(--quiet);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.product-submit {
+  min-height: 44px;
+  border: 1px solid var(--cyan);
+  background: var(--panel-raised);
+  padding: 0 13px;
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.product-submit:hover {
+  background: var(--line);
+}
+
+.product-submit:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.product-estimate {
+  min-height: 18px;
+  margin: 8px 0;
+  color: var(--cyan-soft);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.product-status {
+  min-height: 18px;
+  margin: 9px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.product-status[data-tone="warning"] {
+  color: var(--yellow-soft);
+}
+
+.product-list {
+  display: grid;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.product-row {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.product-quarter {
+  color: var(--cyan-soft);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-details {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.product-details strong {
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.product-details .product-stage {
+  color: var(--yellow-soft);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.product-details span,
+.product-details small,
+.product-cost,
+.empty-products {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.product-details small {
+  color: var(--quiet);
+}
+
+.product-details .product-reaction {
+  color: var(--yellow-soft);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.product-cost {
+  color: var(--yellow-soft);
+  white-space: nowrap;
+}
+
+.empty-products {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 10px 0 2px;
+}
+
+.lower-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 1080px) {
+  .product-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-brief-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.decision-log {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.decision-log li {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr);
+  gap: 5px 12px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 1px;
+}
+
+.decision-log li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.log-quarter {
+  color: var(--cyan-soft);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.log-detail {
+  display: grid;
+  gap: 3px;
+}
+
+.log-detail strong {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.log-detail span,
+.empty-log {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.empty-log {
+  display: block !important;
+  padding: 12px 0 0 !important;
+}
+
+.milestone-list {
+  gap: 0;
+}
+
+.milestone-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.milestone-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.milestone-check {
+  width: 17px;
+  height: 17px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line-bright);
+  color: var(--quiet);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.milestone-list li.complete .milestone-check {
+  border-color: var(--green);
+  background: var(--panel);
+  color: var(--green);
+}
+
+.milestone-copy {
+  display: grid;
+  gap: 3px;
+}
+
+.milestone-copy strong {
+  font-size: 10px;
+}
+
+.milestone-copy span {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.game-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 11px;
+  color: var(--quiet);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1080px) {
+  .dashboard-grid {
+    grid-template-columns: minmax(190px, 0.68fr) minmax(360px, 1.4fr);
+    grid-template-areas:
+      "decision decision"
+      "metrics portfolio";
+  }
+
+  .metrics-panel {
+    grid-area: metrics;
+  }
+
+  .decision-console {
+    grid-area: decision;
+    min-height: 0;
+  }
+
+  .portfolio-panel {
+    grid-area: portfolio;
+  }
+
+  .intro-row h1 {
+    max-width: 720px;
+  }
+
+}
+
+@media (max-width: 680px) {
+  .app-shell {
+    width: min(100% - 28px, 520px);
+    padding-top: 12px;
+  }
+
+  .masthead {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .masthead-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .masthead-actions {
+    gap: 6px;
+  }
+
+  .nav-link,
+  .utility-button {
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+
+  .brand-mark {
+    width: 33px;
+    height: 33px;
+  }
+
+  .brand-copy strong {
+    font-size: 11px;
+  }
+
+  .brand-copy small {
+    font-size: 10px;
+  }
+
+  .game-shell {
+    padding-top: 17px;
+  }
+
+  .intro-row {
+    display: grid;
+    gap: 9px;
+  }
+
+  .intro-row h1 {
+    font-size: clamp(23px, 7vw, 30px);
+  }
+
+  .intro-row .save-status {
+    max-width: none;
+    text-align: left;
+  }
+
+  .identity-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .identity-strip label:nth-of-type(3),
+  .profile-button {
+    grid-column: 1 / -1;
+  }
+
+  .identity-strip input,
+  .profile-button {
+    min-height: 44px;
+  }
+
+  .identity-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .quarter-strip {
+    gap: 10px 14px;
+  }
+
+  .quarter-strip .sandbox-note {
+    width: 100%;
+    margin-left: 16px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "decision"
+      "metrics"
+      "portfolio";
+    gap: 10px;
+  }
+
+  .decision-console {
+    padding: 15px 13px 12px;
+  }
+
+  .briefing-copy {
+    min-height: 0;
+    padding: 20px 0 16px;
+  }
+
+  .briefing-copy h2 {
+    font-size: 24px;
+  }
+
+  .choice-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .choice-heading span {
+    text-align: left;
+  }
+
+  .choice-button {
+    min-height: 70px;
+    grid-template-columns: 26px minmax(0, 1fr) 10px;
+    gap: 8px;
+    padding: 9px 6px;
+  }
+
+  .lower-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .issuer-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .product-brief-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .product-submit {
+    min-height: 46px;
+  }
+
+  .product-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+  }
+
+  .product-quarter {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .product-cost {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .product-details {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .issuer-strip > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .game-footer {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 390px) {
+  .app-shell {
+    width: calc(100% - 20px);
+  }
+
+  .masthead {
+    gap: 8px;
+  }
+
+  .masthead-actions {
+    gap: 4px;
+  }
+
+  .nav-link,
+  .utility-button {
+    padding: 0 6px;
+    font-size: 9px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-copy strong {
+    letter-spacing: 0.04em;
+  }
+
+  .decision-log li {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 5px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+.cash-readout.is-debt strong {
+  color: var(--red);
+}
+
+.quarter-badge {
+  border: 1px solid var(--cyan);
+  background: var(--panel-deep);
+  padding: 2px 7px;
+  color: var(--cyan-soft);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(9, 14, 24, 0.82);
+  overflow-y: auto;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-box {
+  width: min(100%, 780px);
+  max-height: 92vh;
+  overflow-y: auto;
+  border: 1px solid var(--line-bright);
+  background: var(--panel);
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 11px;
+}
+
+.modal-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.modal-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.modal-close-btn {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-deep);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.modal-close-btn:hover {
+  border-color: var(--cyan);
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.theme-card {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  text-align: left;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-deep);
+  padding: 13px;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.theme-card:hover {
+  border-color: var(--cyan);
+  background: var(--panel-raised);
+}
+
+.theme-card.selected {
+  border: 2px solid var(--yellow);
+  background: var(--panel-raised);
+}
+
+.theme-card strong {
+  font-size: 13.5px;
+  color: var(--yellow-soft);
+}
+
+.theme-card p {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.theme-bonus {
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+  font-size: 10.5px;
+  color: var(--cyan-soft);
+  line-height: 1.4;
+}
+
+.sec-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cyan-soft);
+}
+
+.theme-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.theme-profile-grid label {
+  display: grid;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.theme-profile-grid input {
+  height: 38px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-deep);
+  padding: 0 9px;
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+}
+
+.primary-action-btn {
+  min-height: 44px;
+  border: 1px solid var(--cyan);
+  background: var(--panel-raised);
+  padding: 0 16px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.primary-action-btn:hover {
+  background: var(--line);
+}
+
+.primary-action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.game-over-panel {
+  width: 100%;
+}
+
+.eval-summary-box {
+  width: 100%;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-deep);
+  padding: 13px;
+  display: grid;
+  gap: 10px;
+}
+
+.eval-score-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.eval-score-head strong {
+  font-size: 22px;
+  color: var(--yellow-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.eval-grade-pill {
+  border: 1px solid var(--yellow);
+  padding: 3px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--yellow-soft);
+}
+
+.eval-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 14px;
+  font-size: 11.5px;
+}
+
+.eval-breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+}
+
+.eval-breakdown-item b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-submit-box {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: var(--panel-raised);
+  padding: 12px;
+  display: grid;
+  gap: 9px;
+}
+
+.ranking-submit-box h4 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cyan-soft);
+}
+
+.ranking-choice-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.ranking-choice-row select {
+  height: 38px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-deep);
+  color: var(--text);
+  padding: 0 9px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.ranking-action-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ranking-submit-msg {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--green);
+}
+
+.ranking-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.ranking-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ranking-tab {
+  min-height: 34px;
+  border: 1px solid var(--line-bright);
+  background: var(--panel-deep);
+  padding: 0 10px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ranking-tab.active {
+  border-color: var(--cyan);
+  background: var(--panel-raised);
+  color: var(--text);
+}
+
+.ranking-table-wrap {
+  overflow-x: auto;
+}
+
+.ranking-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-table th,
+.ranking-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.ranking-table th {
+  color: var(--muted);
+  font-size: 11px;
+  background: var(--panel-deep);
+}
+
+.ranking-table tr.is-current {
+  background: rgba(119, 181, 194, 0.14);
+}
+
+.ranking-empty {
+  padding: 22px 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+@media (max-width: 720px) {
+  .theme-grid,
+  .theme-profile-grid,
+  .eval-breakdown,
+  .ranking-choice-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+  
+</head>
+<body>
+  <div class="app-shell">
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="회사 운영 홈">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span class="brand-copy"><strong id="companyNameLabel">NOVA SYSTEMS</strong><small id="businessThemeLabel">회사 운영 · 사업 주제 미정</small></span>
+      </a>
+      <nav class="masthead-actions" aria-label="게임 메뉴">
+        <button class="utility-button" id="rankingButton" type="button">랭킹보드</button>
+        <button class="utility-button" id="saveButton" type="button">지금 저장</button>
+        <button class="utility-button reset-button" id="resetButton" type="button">새 회사</button>
+      </nav>
+    </header>
+
+    <main class="game-shell">
+      <section class="intro-row" aria-labelledby="pageTitle">
+        <div>
+          <h1 id="pageTitle">이번 분기엔, 어디에 힘을 쓸까요?</h1>
+          <p><strong id="ceoNameLabel">이도현</strong> 대표가 되어 회사를 꾸리고 제품을 키워보세요.</p>
+        </div>
+        <p class="save-status" id="saveStatus" role="status" aria-live="polite">저장 상태를 확인하는 중…</p>
+      </section>
+
+      <form class="identity-strip" id="companyIdentityForm">
+        <div class="identity-heading">
+          <strong>회사 프로필</strong>
+          <span>필요하면 나중에 바꿔도 됩니다.</span>
+        </div>
+        <label>회사 이름
+          <input id="companyNameInput" name="companyName" type="text" value="NOVA SYSTEMS" maxlength="36" autocomplete="organization" required>
+        </label>
+        <label>대표 이름
+          <input id="ceoNameInput" name="ceoName" type="text" value="이도현" maxlength="24" autocomplete="name" required>
+        </label>
+        <label>종목 코드
+          <input id="tickerInput" name="ticker" type="text" value="NOVA" minlength="2" maxlength="5" pattern="[A-Za-z0-9]{2,5}" autocapitalize="characters" required>
+        </label>
+        <button class="profile-button" type="submit">프로필 저장</button>
+      </form>
+
+      <section class="quarter-strip" aria-label="현재 운영 정보">
+        <div class="quarter-stamp">
+          <span class="status-light" aria-hidden="true"></span>
+          <span>진행 중</span>
+          <strong id="quarterLabel">2027년 1분기</strong>
+          <span class="quarter-badge" id="quarterProgressBadge">1 / 25분기</span>
+        </div>
+        <p>분기 현금 흐름 <strong id="operatingFlow">+₩0.2조</strong></p>
+        <p class="sandbox-note">최대 25분기까지 진행되며, 잔고가 마이너스(-)여도 끝까지 계속됩니다.</p>
+      </section>
+
+      <div class="dashboard-grid">
+        <aside class="instrument-panel metrics-panel" aria-labelledby="metricsTitle">
+          <div class="panel-heading">
+            <h2 id="metricsTitle">회사 상태</h2>
+            <span class="panel-code">현재 수치</span>
+          </div>
+
+          <div class="cash-readout metric-block" id="cashBlock">
+            <span class="metric-label">가용 현금 (잔고)</span>
+            <strong id="cashValue">₩12.0조</strong>
+            <small id="cashSubNote">마이너스(-) 잔고가 되어도 운영은 계속됩니다.</small>
+          </div>
+
+          <div class="value-readout metric-block">
+            <span class="metric-label">회사 가치</span>
+            <strong id="valuationValue">₩86.2조</strong>
+            <svg class="trajectory-chart" viewBox="0 0 240 88" role="img" aria-labelledby="chartTitle chartDescription">
+              <title id="chartTitle">회사 가치 추이</title>
+              <desc id="chartDescription">첫 분기부터의 회사 가치 변화가 여기에 표시됩니다.</desc>
+              <path class="chart-grid" d="M8 20H232M8 44H232M8 68H232"></path>
+              <path id="valuationPath" class="chart-line" d="M8 62 L232 62"></path>
+              <circle id="valuationPoint" class="chart-point" cx="232" cy="62" r="4"></circle>
+            </svg>
+            <small id="chartCaption">첫 결정 뒤부터 기록됩니다.</small>
+          </div>
+
+          <div class="meter-block">
+            <div class="meter-heading"><span>고객 신뢰</span><strong id="trustValue">65 / 100</strong></div>
+            <div class="meter-track" role="progressbar" aria-label="고객 신뢰" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><span id="trustBar"></span></div>
+          </div>
+          <div class="meter-block">
+            <div class="meter-heading"><span>팀 사기</span><strong id="moraleValue">68 / 100</strong></div>
+            <div class="meter-track morale-track" role="progressbar" aria-label="팀 사기" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span id="moraleBar"></span></div>
+          </div>
+
+          <p class="metric-footnote" id="healthSignal">지금은 큰 변동 없이 운영되고 있어요.</p>
+        </aside>
+
+        <section class="decision-console" aria-labelledby="decisionTitle">
+          <div class="signal-header">
+            <span class="signal-dot" aria-hidden="true"></span>
+            <span id="sectorLabel">이번 분기 · 모빌리티</span>
+            <span class="signal-quarter" id="decisionQuarter">2027 · Q1</span>
+          </div>
+          <div class="briefing-copy">
+            <h2 id="decisionTitle">새 소식이 도착했습니다</h2>
+            <p id="decisionDescription">회사 안팎의 일을 살펴보고 다음 수를 골라보세요.</p>
+          </div>
+          <div class="choice-heading">
+            <h3>어떻게 할까요?</h3>
+            <span>하나를 고르면 다음 분기로 넘어갑니다.</span>
+          </div>
+          <div class="decision-options" id="decisionOptions" aria-label="경영 선택지"></div>
+          <p class="decision-result" id="decisionResult" role="status" aria-live="polite">첫 결정을 내리면 결과를 여기에 남깁니다.</p>
+          <section class="story-thread" aria-labelledby="storyThreadTitle">
+            <div class="story-thread-heading">
+              <h3 id="storyThreadTitle">이어지는 이야기</h3>
+              <span>결정의 후속 결과</span>
+            </div>
+            <p class="story-thread-status" id="storyThreadStatus" aria-live="polite">제품을 개발하면 시범 고객 반응과 후속 사건이 분기별로 이어집니다.</p>
+            <ol class="story-thread-log" id="storyThreadLog" aria-label="제품 이야기 기록">
+              <li class="empty-story-note">아직 이어진 제품 이야기가 없습니다.</li>
+            </ol>
+          </section>
+          <section class="game-over-panel" id="gameOverPanel" hidden aria-labelledby="gameOverTitle" aria-live="assertive">
+            <h3 id="gameOverTitle">25분기 경영 결산</h3>
+            <p id="gameOverReason"></p>
+            <div class="eval-summary-box" id="evalSummaryBox">
+              <div class="eval-score-head">
+                <div>
+                  <span class="metric-label">종합 경영 평가 점수</span>
+                  <div><strong id="evalTotalScore">0점</strong></div>
+                </div>
+                <span class="eval-grade-pill" id="evalGradeBadge">등급 A</span>
+              </div>
+              <div class="eval-breakdown" id="evalBreakdown"></div>
+            </div>
+            <div class="ranking-submit-box" id="rankingSubmitBox">
+              <h4>랭킹보드 등록 선택</h4>
+              <div class="ranking-choice-row">
+                <select id="rankingNameMode" aria-label="랭킹보드 표기 방식">
+                  <option value="company_ceo">회사명 + 대표 이름으로 올리기</option>
+                  <option value="company_only">회사명으로만 올리기</option>
+                  <option value="ceo_only">대표 이름으로만 올리기</option>
+                  <option value="anonymous">익명 경영자로 올리기</option>
+                </select>
+                <span class="panel-code" id="rankingPreviewName">NOVA SYSTEMS (이도현)</span>
+              </div>
+              <div class="ranking-action-btns">
+                <button class="primary-action-btn" id="submitRankingButton" type="button">랭킹보드에 올리기</button>
+                <button class="utility-button" id="skipRankingButton" type="button">올리지 않고 건너뛰기</button>
+                <button class="utility-button" id="openRankingFromEndButton" type="button">랭킹보드 보기</button>
+              </div>
+              <p class="ranking-submit-msg" id="rankingSubmitMsg" hidden></p>
+            </div>
+            <button class="restart-game-button" id="restartGameButton" type="button">새 회사(사업 주제 선택)로 다시 시작</button>
+          </section>
+        </section>
+
+        <aside class="instrument-panel portfolio-panel" aria-labelledby="portfolioTitle">
+          <div class="panel-heading">
+            <h2 id="portfolioTitle">사업 현황</h2>
+            <span class="panel-code">4개 팀</span>
+          </div>
+          <p class="panel-intro">각 팀의 역량은 분기 수익에도 영향을 줍니다.</p>
+          <ul class="division-list" id="divisionList">
+            <li class="division-row" data-division="mobility">
+              <div><strong>차량·에너지</strong><span>전기차 · 저장 장치</span></div>
+              <b class="division-score">61</b>
+              <div class="division-track" role="progressbar" aria-label="차량·에너지 팀 역량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="61"><span></span></div>
+            </li>
+            <li class="division-row" data-division="orbital">
+              <div><strong>오빗 랩</strong><span>우주 · 발사체</span></div>
+              <b class="division-score">55</b>
+              <div class="division-track" role="progressbar" aria-label="오빗 랩 팀 역량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span></span></div>
+            </li>
+            <li class="division-row" data-division="intelligence">
+              <div><strong>AI·로봇</strong><span>AI · 자동화</span></div>
+              <b class="division-score">58</b>
+              <div class="division-track" role="progressbar" aria-label="AI·로봇 팀 역량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58"><span></span></div>
+            </li>
+            <li class="division-row" data-division="signal">
+              <div><strong>커뮤니티</strong><span>소셜 · 소통</span></div>
+              <b class="division-score">52</b>
+              <div class="division-track" role="progressbar" aria-label="커뮤니티 팀 역량" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"><span></span></div>
+            </li>
+          </ul>
+          <p class="portfolio-footnote">팀 역량은 수익에 보탬이 됩니다. 운영비와 신뢰·팀 사기 관리도 중요합니다.</p>
+        </aside>
+      </div>
+
+      <section class="market-panel instrument-panel" aria-labelledby="marketTitle">
+        <div class="panel-heading">
+          <div class="market-title-group">
+            <h2 id="marketTitle">우리 회사 주식</h2>
+            <span class="market-disclaimer">가상 주가 · 회사 가치에 따라 변동</span>
+          </div>
+          <span class="panel-code">우리 회사</span>
+        </div>
+
+        <div class="issuer-strip" aria-label="내 회사 상장 정보">
+          <div><span>내 회사</span><strong id="issuerName">NOVA SYSTEMS</strong></div>
+          <div><span>종목 코드</span><strong id="issuerTicker">NOVA</strong></div>
+          <div>
+            <span>현재 주가</span>
+            <strong id="issuerPrice">₩26,940</strong>
+            <small id="issuerChange" data-direction="flat">— 0.0%</small>
+          </div>
+          <div><span>회사 가치</span><strong id="issuerValuation">₩86.2조</strong></div>
+          <div><span>발행 주식</span><strong>32억 주</strong></div>
+        </div>
+
+        <p class="market-status" id="marketStatus" role="status" aria-live="polite">회사가 성장하면 주가도 함께 움직입니다.</p>
+      </section>
+
+      <section class="product-studio instrument-panel" aria-labelledby="productTitle">
+        <div class="panel-heading">
+          <div class="product-heading-group">
+            <h2 id="productTitle">새 제품 만들기</h2>
+            <span class="panel-code">제품 개발</span>
+          </div>
+          <span class="panel-code" id="productCount">0개 모델</span>
+        </div>
+        <p class="product-intro">제품 이름과 설계 방향을 정하면 고객층, 핵심 기술, 개발 병목, 가상 출시 반응을 확인할 수 있습니다.</p>
+        <form class="product-form" id="productForm">
+          <label>제품 이름
+            <input id="productNameInput" name="productName" type="text" maxlength="32" placeholder="예: NOVA Trail" required>
+          </label>
+          <label>제품 종류
+            <select id="productTypeInput" name="productType">
+              <option value="electric_sedan">전기 세단</option>
+              <option value="electric_suv">전기 SUV</option>
+              <option value="electric_van">전기 밴</option>
+              <option value="energy_storage">에너지 저장 장치</option>
+              <option value="industrial_robot">산업용 로봇</option>
+              <option value="ai_computer">AI 컴퓨터</option>
+              <option value="communications_satellite">통신 위성</option>
+              <option value="community_device">커뮤니티 단말기</option>
+              <option value="electric_pickup">전기 픽업</option>
+              <option value="home_energy_storage">가정용 에너지 저장 장치</option>
+              <option value="humanoid_robot">휴머노이드 로봇</option>
+              <option value="ai_assistant">업무용 AI 도우미</option>
+              <option value="reusable_launcher">재사용 발사체</option>
+              <option value="earth_observation_satellite">지구 관측 위성</option>
+              <option value="mesh_terminal">메시 통신 단말기</option>
+            </select>
+          </label>
+          <label>설계 방향
+            <select id="productFocusInput" name="productFocus">
+              <option value="efficiency">효율과 주행거리</option>
+              <option value="safety">안전과 신뢰성</option>
+              <option value="affordability">가격 경쟁력</option>
+              <option value="performance">성능과 속도</option>
+              <option value="sustainability">지속 가능성</option>
+            </select>
+          </label>
+          <button class="product-submit" type="submit">개발 시작 · 다음 분기</button>
+        </form>
+        <section class="product-brief" aria-labelledby="productBriefTitle">
+          <h3 id="productBriefTitle">선택한 모델 계획</h3>
+          <dl class="product-brief-grid">
+            <div>
+              <dt>주요 고객</dt>
+              <dd id="productAudience"></dd>
+            </div>
+            <div>
+              <dt>핵심 기술</dt>
+              <dd id="productTechnology"></dd>
+            </div>
+            <div>
+              <dt>개발 순서</dt>
+              <dd id="productDevelopmentPlan"></dd>
+            </div>
+            <div>
+              <dt>개발 병목</dt>
+              <dd id="productBottleneck"></dd>
+            </div>
+            <div>
+              <dt>설계 약속</dt>
+              <dd id="productPromise"></dd>
+            </div>
+            <div>
+              <dt>감수할 점</dt>
+              <dd id="productTradeoff"></dd>
+            </div>
+            <div class="product-brief-market">
+              <dt>가상 출시 반응</dt>
+              <dd id="productMarketScore" aria-live="polite"></dd>
+              <p id="productMarketFeedback"></p>
+            </div>
+          </dl>
+          <p class="product-focus-summary" id="productFocusSummary"></p>
+          <p class="product-data-note">제품 사양과 출시 반응은 게임 안에서 계산한 가상 기획 정보입니다.</p>
+        </section>
+        <p class="product-estimate" id="productEstimate" aria-live="polite">예상 개발비를 계산하는 중입니다.</p>
+        <p class="product-status" id="productStatus" role="status" aria-live="polite">개발비와 회사 수치는 설계 선택에 따라 바뀝니다. 출시 반응은 팀 역량과 고객 신뢰를 반영한 가상 지표입니다.</p>
+        <ul class="product-list" id="productList" aria-label="설계한 제품 모델">
+          <li class="empty-products">아직 만든 제품이 없습니다.</li>
+        </ul>
+      </section>
+
+      <div class="lower-grid">
+        <section class="instrument-panel log-panel" aria-labelledby="logTitle">
+          <div class="panel-heading">
+            <h2 id="logTitle">지난 분기</h2>
+            <span class="panel-code" id="logCount">0분기</span>
+          </div>
+          <ol class="decision-log" id="decisionLog">
+            <li class="empty-log">결정이 쌓이면 여기서 다시 볼 수 있어요.</li>
+          </ol>
+        </section>
+
+        <section class="instrument-panel milestone-panel" aria-labelledby="milestoneTitle">
+          <div class="panel-heading">
+            <h2 id="milestoneTitle">회사 목표</h2>
+            <span class="panel-code" id="milestoneCount">0 / 4</span>
+          </div>
+          <ul class="milestone-list" id="milestoneList"></ul>
+        </section>
+      </div>
+
+      <footer class="game-footer">
+        <span>회사와 주가는 게임을 위해 만든 가상 설정입니다.</span>
+        <span>숫자 키 1–3으로 선택할 수 있어요.</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- 시작 설정 모달 (가운데 창: 회사명 등 지정 + 주력 사업 종류 선택) -->
+  <div class="modal-overlay" id="themeModal" hidden role="dialog" aria-modal="true" aria-labelledby="themeModalTitle">
+    <form class="modal-box" id="themeSetupForm">
+      <div class="modal-head">
+        <div>
+          <h2 id="themeModalTitle">새 회사 설립 설정</h2>
+          <p>회사 이름과 대표, 종목 코드를 정하고 어떤 사업 종류 위주로 운영할지 골라보세요.</p>
+        </div>
+        <button class="modal-close-btn" id="themeModalCloseBtn" type="button" aria-label="닫기" hidden>✕</button>
+      </div>
+
+      <div class="theme-profile-grid">
+        <label>회사 이름
+          <input id="startCompanyNameInput" type="text" value="NOVA SYSTEMS" maxlength="36" required>
+        </label>
+        <label>대표 이름
+          <input id="startCeoNameInput" type="text" value="이도현" maxlength="24" required>
+        </label>
+        <label>종목 코드 (영문/숫자 2~5자)
+          <input id="startTickerInput" type="text" value="NOVA" minlength="2" maxlength="5" pattern="[A-Za-z0-9]{2,5}" required>
+        </label>
+      </div>
+
+      <div class="sec-label">어떤 사업 종류 위주로 운영할까요?</div>
+      <div class="theme-grid" id="themeGrid">
+        <button class="theme-card selected" type="button" data-theme="mobility_energy">
+          <strong>1. 미래 모빌리티 · 에너지 위주</strong>
+          <p>전기 세단·SUV·픽업과 배터리 저장 장치(ESS) 등 차량·에너지 사업을 중심으로 성장합니다.</p>
+          <div class="theme-bonus">초기 현금 ₩14.0조 · 차량·에너지 역량 +10 · 주력 이벤트/제품 우선 배치</div>
+        </button>
+        <button class="theme-card" type="button" data-theme="ai_robotics">
+          <strong>2. AI · 로봇 위주</strong>
+          <p>휴머노이드 로봇, 산업용 로봇, AI 컴퓨터와 업무용 AI 도우미를 중심으로 승부합니다.</p>
+          <div class="theme-bonus">초기 가치 ₩90.0조 · AI·로봇 역량 +12 · 팀 사기 +5 · 주력 이벤트/제품 우선 배치</div>
+        </button>
+        <button class="theme-card" type="button" data-theme="space_telecom">
+          <strong>3. 우주 항공 · 위성 통신 위주</strong>
+          <p>재사용 발사체, 통신·관측 위성, 메시 통신 단말기를 중심으로 글로벌 시장을 개척합니다.</p>
+          <div class="theme-bonus">오빗 랩 +10 · 커뮤니티 +6 · 신뢰 +5 · 가치 ₩88.5조 · 주력 이벤트/제품 우선 배치</div>
+        </button>
+      </div>
+
+      <button class="primary-action-btn" id="confirmThemeBtn" type="submit">이 설정으로 25분기 경영 시작</button>
+    </form>
+  </div>
+
+  <!-- 랭킹보드 모달 -->
+  <div class="modal-overlay" id="rankingModal" hidden role="dialog" aria-modal="true" aria-labelledby="rankingModalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="rankingModalTitle">경영 성과 랭킹보드</h2>
+          <p>25분기 결산 시 이익(현금 성과), 회사 가치, 신뢰·사기, 팀 역량, 제품·목표를 종합 평가한 점수 순위입니다.</p>
+        </div>
+        <button class="modal-close-btn" id="rankingCloseBtn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="ranking-filter-row">
+        <div class="ranking-tabs" id="rankingTabs">
+          <button class="ranking-tab active" type="button" data-filter="all">전체</button>
+          <button class="ranking-tab" type="button" data-filter="mobility_energy">모빌리티·에너지</button>
+          <button class="ranking-tab" type="button" data-filter="ai_robotics">AI·로봇</button>
+          <button class="ranking-tab" type="button" data-filter="space_telecom">우주·통신</button>
+        </div>
+        <button class="utility-button" id="clearRankingBtn" type="button">랭킹 초기화</button>
+      </div>
+      <div class="ranking-table-wrap">
+        <table class="ranking-table" id="rankingTable">
+          <thead>
+            <tr>
+              <th>순위</th>
+              <th>등록 이름</th>
+              <th>사업 주제</th>
+              <th>종합 점수</th>
+              <th>등급</th>
+              <th>최종 현금(이익)</th>
+              <th>회사 가치</th>
+              <th>기록 일시</th>
+            </tr>
+          </thead>
+          <tbody id="rankingTableBody"></tbody>
+        </table>
+        <div class="ranking-empty" id="rankingEmpty" hidden>아직 랭킹보드에 등록된 기록이 없습니다. 25분기 결산 후 점수를 올려보세요!</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'nova-company-sim-v1';
+  const RANKING_KEY = 'nova-company-ranking-v1';
+  const MAX_QUARTERS = 25;
+  const GAME_VERSION = 8;
+  const SHARE_COUNT = 3200000000;
+  const DEVELOPMENT_COST_MULTIPLIER = 1.25;
+  const POSITIVE_OUTCOME_MULTIPLIER = 1.5;
+  const NEGATIVE_OUTCOME_MULTIPLIER = 1.75;
+  const TRADE_FEE_RATE = 0.0015;
+  const DIVISION_KEYS = ['mobility', 'orbital', 'intelligence', 'signal'];
+  const BUSINESS_THEMES = {
+    mobility_energy: {
+      id: 'mobility_energy',
+      name: '미래 모빌리티 · 친환경 에너지',
+      shortName: '모빌리티·에너지',
+      defaultProduct: 'electric_sedan',
+      focusDivision: 'mobility',
+      focusDivisions: ['mobility'],
+      startCash: 14.0,
+      startValuation: 86.2,
+      trust: 65,
+      morale: 68,
+      divisions: { mobility: 71, orbital: 52, intelligence: 56, signal: 50 }
+    },
+    ai_robotics: {
+      id: 'ai_robotics',
+      name: 'AI · 휴머노이드 로봇',
+      shortName: 'AI·로봇',
+      defaultProduct: 'humanoid_robot',
+      focusDivision: 'intelligence',
+      focusDivisions: ['intelligence'],
+      startCash: 12.0,
+      startValuation: 90.0,
+      trust: 64,
+      morale: 73,
+      divisions: { mobility: 56, orbital: 50, intelligence: 72, signal: 56 }
+    },
+    space_telecom: {
+      id: 'space_telecom',
+      name: '우주 항공 · 위성 통신',
+      shortName: '우주·통신',
+      defaultProduct: 'reusable_launcher',
+      focusDivision: 'orbital',
+      focusDivisions: ['orbital', 'signal'],
+      startCash: 12.5,
+      startValuation: 88.5,
+      trust: 70,
+      morale: 66,
+      divisions: { mobility: 54, orbital: 68, intelligence: 55, signal: 60 }
+    }
+  };
+  const divisionNames = {
+    mobility: '차량·에너지',
+    orbital: '오빗 랩',
+    intelligence: 'AI·로봇',
+    signal: '커뮤니티'
+  };
+  const marketSecurities = [
+    { ticker: 'EVOL', name: '에코모션', sector: '배터리 · 전기차', division: 'mobility', initialPrice: 31200 },
+    { ticker: 'ORBT', name: '오비탈웍스', sector: '재사용 발사체 · 위성', division: 'orbital', initialPrice: 45500 },
+    { ticker: 'MIND', name: '마인드웨어', sector: 'AI · 로봇', division: 'intelligence', initialPrice: 27800 },
+    { ticker: 'LINK', name: '링크스퀘어', sector: '소셜 · 클라우드', division: 'signal', initialPrice: 18900 }
+  ];
+
+  const productTypes = {
+    electric_sedan: { name: '전기 세단', division: 'mobility', cost: 0.45, value: 0.8, audience: '도심 출퇴근 고객', technology: '저상 배터리 팩 · 열관리 시스템', developmentPlan: '차체 목업 → 저온 주행 시험 → 양산 승인', bottleneck: '겨울철 주행거리와 급속 충전 열 관리' },
+    electric_suv: { name: '전기 SUV', division: 'mobility', cost: 0.6, value: 0.95, audience: '가족·레저 운전자', technology: '배터리 보호 구조 · 실내 공간 패키징', developmentPlan: '충돌 구조 해석 → 배터리 팩 검증 → 하중 시험', bottleneck: '차체 중량이 주행거리와 타이어 비용에 미치는 영향' },
+    electric_van: { name: '전기 밴', division: 'mobility', cost: 0.5, value: 0.85, audience: '도심 배송·소규모 사업자', technology: '모듈식 적재 공간 · 반복 충전 열관리', developmentPlan: '적재 모듈 시험 → 일일 운행 검증 → 정비망 점검', bottleneck: '영업일별 운행 편차와 충전 동선' },
+    energy_storage: { name: '에너지 저장 장치', division: 'mobility', cost: 0.55, value: 0.9, audience: '공장·지역 전력 운영자', technology: '배터리 랙 · BMS · 열 감지', developmentPlan: '셀 편차 검사 → 열 확산 시험 → 계통 연동', bottleneck: '셀 편차 관리와 현장 화재 대응 절차' },
+    industrial_robot: { name: '산업용 로봇', division: 'intelligence', cost: 0.45, value: 0.75, audience: '물류센터·조립 라인 운영자', technology: '힘 제한 구동기 · 비전 센서 · 안전 정지', developmentPlan: '가상 동선 검증 → 작업자 안전 시험 → 교대 운영', bottleneck: '현장마다 다른 작업 동선과 안전 기준' },
+    ai_computer: { name: 'AI 컴퓨터', division: 'intelligence', cost: 0.4, value: 0.8, audience: 'AI 개발팀·전문가', technology: '병렬 연산 가속기 · 냉각·전력 설계', developmentPlan: '연산 부하 시험 → 열 설계 검증 → 개발 도구 호환', bottleneck: '전력 밀도와 장시간 부하 시 발열' },
+    communications_satellite: { name: '통신 위성', division: 'orbital', cost: 0.7, value: 0.9, audience: '통신 사각지대의 기업·공공기관', technology: '위성 간 링크 · 지상국 핸드오버', developmentPlan: '통신 모듈 시험 → 지상국 연동 → 궤도 운용 검증', bottleneck: '발사 일정과 궤도 운용 비용' },
+    community_device: { name: '커뮤니티 단말기', division: 'signal', cost: 0.35, value: 0.65, audience: '지역·현장 커뮤니티 사용자', technology: '저전력 통신 · 오프라인 동기화', developmentPlan: '접속 환경 시험 → 동기화 검증 → 지역 시범 운영', bottleneck: '접속 기기가 늘 때의 운영비와 연결 품질' },
+    electric_pickup: { name: '전기 픽업', division: 'mobility', cost: 0.65, value: 1.0, audience: '현장 작업자·레저 사용자', technology: '양방향 전력 공급 · 하중 감지', developmentPlan: '적재 시험 → 견인 검증 → 현장 충전 시험', bottleneck: '적재 중량에 따른 주행거리 편차' },
+    home_energy_storage: { name: '가정용 에너지 저장 장치', division: 'mobility', cost: 0.45, value: 0.75, audience: '태양광 설치 가정·소상공인', technology: '가정용 ESS · 정전 시 전환', developmentPlan: '설치 시제품 → 정전 전환 시험 → 전력 연동 검증', bottleneck: '설치비와 지역별 전력 연동 기준' },
+    humanoid_robot: { name: '휴머노이드 로봇', division: 'intelligence', cost: 0.75, value: 1.05, audience: '창고·검사 등 반복 작업 현장', technology: '힘 제한 구동기 · 촉각 센서 · 원격 정지', developmentPlan: '모의 작업 → 사람 동선 안전 시험 → 제한 현장 투입', bottleneck: '사람과 함께 일하는 공간의 실패 안전성' },
+    ai_assistant: { name: '업무용 AI 도우미', division: 'intelligence', cost: 0.4, value: 0.8, audience: '고객지원·사내 지식 검색팀', technology: '검색 증강 · 권한별 접근 · 응답 검증', developmentPlan: '내부 문서 시험 → 권한 점검 → 제한 사용자 공개', bottleneck: '잘못된 답변 통제와 민감 데이터 분리' },
+    reusable_launcher: { name: '재사용 발사체', division: 'orbital', cost: 0.9, value: 1.1, audience: '소형 위성·연구 화물 운영자', technology: '엔진 재점화 · 착륙 유도 · 비행 후 점검', developmentPlan: '엔진 연소 시험 → 회수 시험 → 재비행 점검', bottleneck: '회수 뒤 부품 검사와 발사 간격' },
+    earth_observation_satellite: { name: '지구 관측 위성', division: 'orbital', cost: 0.75, value: 0.9, audience: '농업·물류·재난 대응 조직', technology: '광학 관측 · 궤도 계획 · 지상 처리', developmentPlan: '센서 보정 → 관측 궤도 시험 → 데이터 전달 검증', bottleneck: '구름·관측 각도에 따른 데이터 공백' },
+    mesh_terminal: { name: '메시 통신 단말기', division: 'signal', cost: 0.4, value: 0.7, audience: '재난 대응·원격 현장팀', technology: '다중 경로 연결 · 저전력 메시 네트워크', developmentPlan: '단말 배치 시험 → 음영 구역 연결 → 장시간 운용', bottleneck: '단말기 배치·전력 소모와 네트워크 음영' }
+  };
+  const productFocuses = {
+    efficiency: { name: '효율과 주행거리', spec: '저전력 설계 · 긴 사용 시간', promise: '사용 시간과 운영 효율을 높입니다.', tradeoff: '최고 성능보다 전력·자원 소비를 먼저 줄입니다.', costModifier: 0, valuation: 0.65, trust: 1, morale: 1, division: 4 },
+    safety: { name: '안전과 신뢰성', spec: '다중 안전 장치 · 검증 우선', promise: '고장과 사고 위험을 먼저 낮춥니다.', tradeoff: '시험 기간과 검증 비용이 늘어날 수 있습니다.', costModifier: 0.1, valuation: 0.5, trust: 4, morale: 2, division: 3 },
+    affordability: { name: '가격 경쟁력', spec: '부품 공용화 · 유지비 절감', promise: '구매와 운영의 문턱을 낮춥니다.', tradeoff: '특수 소재와 최고 사양을 줄이고 공용 부품을 늘립니다.', costModifier: -0.1, valuation: 0.7, trust: 2, morale: 1, division: 4 },
+    performance: { name: '성능과 속도', spec: '고성능 구동 · 빠른 반응', promise: '처리 능력과 응답 속도를 끌어올립니다.', tradeoff: '전력·열·보증 비용이 커질 수 있습니다.', costModifier: 0.15, valuation: 1.0, trust: -1, morale: 0, division: 5 },
+    sustainability: { name: '지속 가능성', spec: '재활용 소재 · 전력 효율 개선', promise: '재사용·재활용과 전력 효율을 높입니다.', tradeoff: '공급망 검증과 회수 체계에 시간이 듭니다.', costModifier: 0.1, valuation: 0.75, trust: 3, morale: 2, division: 3 }
+  };
+
+  const themedEventDecks = {
+    mobility_energy: [
+      {
+        sector: '차량·에너지 (1/25)',
+        division: 'mobility',
+        title: '배터리 공장 시험 생산에서 수율이 낮게 나왔습니다',
+        description: '새 실리콘 음극 셀을 시험했더니, 충·방전 뒤 정상 작동 비율이 예상보다 낮습니다. 출시일을 미룰지, 라인을 다시 손볼지 정해야 합니다.',
+        options: [
+          { title: '개선팀을 보내 생산 라인을 재정비한다', note: '현장 인력을 보태 공정 안정성을 끌어올립니다.', effects: { cash: -1.2, valuation: 2.4, trust: 1, morale: 4, division: 8 } },
+          { title: '출시를 늦추고 불량률부터 잡는다', note: '일정은 미뤄지지만 품질과 고객 신뢰를 지킵니다.', effects: { cash: -0.3, valuation: 0.9, trust: 5, morale: 5, division: 4 } },
+          { title: '예정대로 생산량을 늘린다', note: '단기 지출은 아끼지만 불량과 리콜 위험이 커집니다.', effects: { cash: 0.6, valuation: 1.8, trust: -8, morale: -5, division: -3 } }
+        ]
+      },
+      {
+        sector: '차량·에너지 (2/25)',
+        division: 'mobility',
+        title: '겨울철 혹한기 주행거리 논란이 제기됐습니다',
+        description: '영하 15도 환경에서 주행거리가 표시치보다 크게 줄었다는 소비자 영상이 퍼지고 있습니다.',
+        options: [
+          { title: '히트펌프 제어 업데이트와 무상 점검을 제공한다', note: '비용이 들지만 실주행 신뢰를 회복합니다.', effects: { cash: -0.8, valuation: 1.5, trust: 7, morale: 3, division: 6 } },
+          { title: '기온별 실주행 안내 기준을 투명하게 공개한다', note: '수치 표기 기준을 바로잡아 기대치를 맞춥니다.', effects: { cash: -0.2, valuation: 1.0, trust: 5, morale: 2, division: 3 } },
+          { title: '실험실 인증 수치에 문제없다고 해명한다', note: '단기 대응비는 없지만 소비자 불만이 커집니다.', effects: { cash: 0.2, valuation: 0.4, trust: -8, morale: -3, division: -2 } }
+        ]
+      },
+      {
+        sector: '차량·에너지 (3/25)',
+        division: 'mobility',
+        title: '차량용 전력 반도체 납기가 지연됐습니다',
+        description: '핵심 부품 공급사가 주문량을 맞추지 못하고 있습니다. 대체 공급처를 인증할지, 출고 일정을 조정할지 정해야 합니다.',
+        options: [
+          { title: '복수 공급사 인증을 서두른다', note: '초기 검증 비용을 들여 공급망 리스크를 낮춥니다.', effects: { cash: -0.8, valuation: 1.6, trust: 3, morale: 2, division: 6 } },
+          { title: '생산 계획을 다시 맞춰 고객에게 안내한다', note: '납기 약속을 현실적으로 조정합니다.', effects: { cash: -0.2, valuation: 0.8, trust: 4, morale: 3, division: 3 } },
+          { title: '미검증 대체 부품으로 라인을 계속 돌린다', note: '물량은 맞추지만 향후 고장 위험이 남습니다.', effects: { cash: 0.4, valuation: 1.4, trust: -7, morale: -4, division: -4 } }
+        ]
+      },
+      {
+        sector: '에너지 저장 (4/25)',
+        division: 'mobility',
+        title: '전력망 운영사가 대형 ESS 시범 사업을 문의했습니다',
+        description: '대규모 에너지 저장 장치 계약 기회가 열렸습니다. 여름 피크 부하를 버틸 수 있는지 추가 검증이 필요합니다.',
+        options: [
+          { title: '폭염 조건의 현장 시험과 소방 설비를 보강한다', note: '초기 투자로 장기 대형 계약을 노립니다.', effects: { cash: -1.1, valuation: 2.6, trust: 5, morale: 2, division: 8 } },
+          { title: '소규모 변전소 한 곳에서 먼저 시범 운영한다', note: '실증 데이터를 쌓은 뒤 단계적으로 확대합니다.', effects: { cash: -0.4, valuation: 1.6, trust: 4, morale: 3, division: 5 } },
+          { title: '추가 시험 없이 전량 납품을 계약한다', note: '계약 규모는 크지만 현장 사고 시 타격이 큽니다.', effects: { cash: 0.7, valuation: 2.8, trust: -8, morale: -4, division: -4 } }
+        ]
+      },
+      {
+        sector: '충전 인프라 (5/25)',
+        division: 'mobility',
+        title: '지역 충전 사업자가 공동 충전망 제휴를 제안했습니다',
+        description: '제휴 시 전국 충전소가 두 배로 늘지만, 앱 결제 방식과 고장 수리 기준이 서로 다릅니다.',
+        options: [
+          { title: '공동 결제와 원격 진단 기준을 먼저 통합한다', note: '준비 시간은 걸려도 이용자 불편을 없앱니다.', effects: { cash: -0.7, valuation: 1.9, trust: 6, morale: 2, division: 6 } },
+          { title: '수도권 주요 거점부터 시범 연동한다', note: '이용률과 정비 속도를 보며 제휴를 넓힙니다.', effects: { cash: -0.3, valuation: 1.4, trust: 4, morale: 3, division: 4 } },
+          { title: '통합 없이 가맹 수부터 한 번에 늘린다', note: '외형은 커지지만 결제 오류와 불만이 쌓입니다.', effects: { cash: 0.1, valuation: 2.3, trust: -6, morale: -3, division: 1 } }
+        ]
+      },
+      {
+        sector: '신차 양산 (6/25)',
+        division: 'mobility',
+        title: '가족용 전기 SUV 사전 예약이 예상보다 2배 몰렸습니다',
+        description: '대기 기간이 9개월을 넘어가면서 취소 문의가 늘고 있습니다. 증산 방식을 정해야 합니다.',
+        options: [
+          { title: '교대 근무 인력과 품질 검사원을 함께 충원한다', note: '인건비는 늘지만 품질을 지키며 증산합니다.', effects: { cash: -1.0, valuation: 2.7, trust: 4, morale: 3, division: 7 } },
+          { title: '투명한 대기 순번 공개와 단계적 증산을 택한다', note: '고객 이탈을 줄이면서 무리 없는 속도로 생산합니다.', effects: { cash: -0.3, valuation: 1.7, trust: 6, morale: 4, division: 4 } },
+          { title: '검수 시간을 줄여 출고 대수부터 늘린다', note: '단기 매출은 오르지만 초기 품질 불만이 터질 수 있습니다.', effects: { cash: 0.8, valuation: 2.8, trust: -9, morale: -5, division: -5 } }
+        ]
+      },
+      {
+        sector: '리튬·원자재 (7/25)',
+        division: 'mobility',
+        title: '국제 리튬·니켈 가격이 급등했습니다',
+        description: '배터리 원가가 15% 상승해 수익성이 압박받고 있습니다. 가격 인상과 LFP 배터리 전환 중 선택해야 합니다.',
+        options: [
+          { title: '보급형 트림에 LFP 배터리를 병행 적용한다', note: '설계 변경 비용이 들지만 장기 원가를 낮춥니다.', effects: { cash: -0.9, valuation: 2.1, trust: 2, morale: 2, division: 7 } },
+          { title: '원자재 장기 공급 계약을 체결해 가격을 방어한다', note: '현금을 묶어 두는 대신 원가 변동성을 줄입니다.', effects: { cash: -1.3, valuation: 1.6, trust: 3, morale: 2, division: 4 } },
+          { title: '추가 설명 없이 차량 판매가를 즉시 인상한다', note: '마진은 지키지만 사전 예약 고객 반발이 큽니다.', effects: { cash: 0.9, valuation: 0.5, trust: -7, morale: -2, division: -1 } }
+        ]
+      },
+      {
+        sector: '차량 소프트웨어 (8/25)',
+        division: 'intelligence',
+        title: '주행 보조 기능 업데이트 후 UI 혼선 신고가 늘었습니다',
+        description: '새 회생제동 및 차선 유지 메뉴를 찾기 어렵다는 의견이 잇따릅니다.',
+        options: [
+          { title: '배포를 잠시 멈추고 직관적인 UI로 재검증한다', note: '안전과 사용자 경험을 우선 확보합니다.', effects: { cash: -0.6, valuation: 1.0, trust: 7, morale: 3, division: 4 } },
+          { title: '간편 모드 토글을 추가하고 안내를 띄운다', note: '빠른 개선으로 기존 고객 적응을 돕습니다.', effects: { cash: -0.25, valuation: 1.4, trust: 5, morale: 3, division: 5 } },
+          { title: '다음 대규모 업데이트까지 그대로 둔다', note: '개발비는 아끼지만 불편 호소가 누적됩니다.', effects: { cash: 0.2, valuation: 0.6, trust: -6, morale: -2, division: -2 } }
+        ]
+      },
+      {
+        sector: '배터리 안전 (9/25)',
+        division: 'mobility',
+        title: '열폭주 차단 신소재 특허 라이선스 기회가 왔습니다',
+        description: '경쟁사보다 먼저 셀 간 열 전이를 막는 세라믹 분리막 기술을 도입할 수 있습니다.',
+        options: [
+          { title: '독점 라이선스를 확보해 전 차종에 적용한다', note: '큰 비용이 들지만 최고 수준의 안전 브랜드를 얻습니다.', effects: { cash: -1.5, valuation: 3.0, trust: 8, morale: 4, division: 8 } },
+          { title: '고성능 모델에만 우선 적용해 반응을 본다', note: '지출을 관리하며 공정 호환성을 검증합니다.', effects: { cash: -0.6, valuation: 1.7, trust: 4, morale: 2, division: 5 } },
+          { title: '기존 설계로 충분하다고 보고 계약을 거절한다', note: '현금은 아끼지만 경쟁사 추월을 허용할 수 있습니다.', effects: { cash: 0.4, valuation: -0.8, trust: -3, morale: -1, division: -2 } }
+        ]
+      },
+      {
+        sector: '상용 모빌리티 (10/25)',
+        division: 'mobility',
+        title: '대형 물류기업이 전기 배송 밴 5,000대 발주를 타진했습니다',
+        description: '대량 계약 대신 차고지 전용 급속 충전 설비와 48시간 내 긴급 정비 보장을 요구합니다.',
+        options: [
+          { title: '전담 정비팀과 차고지 충전 패키지를 함께 수주한다', note: '초기 설비 투자 후 안정적 장기 매출을 확보합니다.', effects: { cash: -1.4, valuation: 3.4, trust: 5, morale: 2, division: 8 } },
+          { title: '시범 물량 500대부터 단계 계약을 제안한다', note: '운영 부담을 측정하며 안정적으로 확장합니다.', effects: { cash: -0.3, valuation: 1.8, trust: 4, morale: 3, division: 5 } },
+          { title: '할인가로 차량만 납품하고 정비는 외주화한다', note: '초기 현금은 남지만 법인 고객 불만이 생길 수 있습니다.', effects: { cash: 1.1, valuation: 1.5, trust: -5, morale: -3, division: -2 } }
+        ]
+      },
+      {
+        sector: '재무·투자 (11/25)',
+        division: 'mobility',
+        title: '유럽 제2 기가팩토리 건설 투자 여부를 결정해야 합니다',
+        description: '유럽 현지 생산 시 관세를 피할 수 있지만 막대한 초기 설비 투자비가 들어갑니다.',
+        options: [
+          { title: '현지 지방정부 보조금을 확보해 착공한다', note: '단기 현금 부담은 크지만 글로벌 생산 거점을 얻습니다.', effects: { cash: -2.2, valuation: 4.2, trust: 3, morale: 4, division: 9 } },
+          { title: '현지 조립 파트너사와 위탁 생산으로 시작한다', note: '투자비를 줄이고 시장 반응을 먼저 확인합니다.', effects: { cash: -0.6, valuation: 2.0, trust: 2, morale: 2, division: 5 } },
+          { title: '국내 수출 물량을 유지하며 현금을 비축한다', note: '유동성은 안전하지만 관세 장벽에 노출됩니다.', effects: { cash: 1.0, valuation: -0.9, trust: 0, morale: 1, division: -2 } }
+        ]
+      },
+      {
+        sector: '가정용 에너지 (12/25)',
+        division: 'mobility',
+        title: '여름철 전력 피크 대비 V2G(양방향 충전) 시범 사업이 열렸습니다',
+        description: '전기차 배터리에 저장된 전력을 정전·피크 시간에 가정과 전력망으로 되파는 기술입니다.',
+        options: [
+          { title: '전력거래소와 연동한 V2G 요금제를 출시한다', note: '차량과 에너지 사업을 연결하는 새 수익 모델입니다.', effects: { cash: -0.8, valuation: 2.5, trust: 5, morale: 4, division: 7 } },
+          { title: '전기 픽업 현장 전력 공급 기능부터 홍보한다', note: '개발 비용을 아끼며 실용적 강점을 강조합니다.', effects: { cash: -0.2, valuation: 1.3, trust: 3, morale: 2, division: 4 } },
+          { title: '배터리 수명 우려로 양방향 기능을 제한한다', note: '보증 비용은 줄지만 혁신 이미지를 놓칩니다.', effects: { cash: 0.3, valuation: -0.5, trust: -1, morale: -2, division: -2 } }
+        ]
+      },
+      {
+        sector: '정비·서비스 (13/25)',
+        division: 'mobility',
+        title: '전국 정비센터에서 부품 대기와 수리 지연이 늘고 있습니다',
+        description: '누적 판매량이 늘면서 지역별 부품 재고 불균형으로 수리 대기가 길어졌습니다.',
+        options: [
+          { title: '권역별 부품 물류 허브와 이동 정비 차량을 늘린다', note: '비용을 들여 고객 수리 대기 시간을 절반으로 줄입니다.', effects: { cash: -0.9, valuation: 1.6, trust: 8, morale: 4, division: 6 } },
+          { title: 'AI 수요 예측 기반 예약 배정 시스템을 도입한다', note: '필요한 부품을 수리 날짜에 맞춰 미리 배송합니다.', effects: { cash: -0.4, valuation: 1.7, trust: 5, morale: 3, division: 5 } },
+          { title: '지점별 자율 대응에 맡기고 예산을 동결한다', note: '추가 비용은 없지만 지역별 불만 편차가 커집니다.', effects: { cash: 0.3, valuation: 0.4, trust: -7, morale: -4, division: -3 } }
+        ]
+      },
+      {
+        sector: '차세대 전지 (14/25)',
+        division: 'mobility',
+        title: '전고체 배터리 파일럿 라인의 내구 시험 결과 분기점입니다',
+        description: '에너지 밀도는 30% 높아졌으나 고압 프레스 공정 단가가 아직 너무 높습니다.',
+        options: [
+          { title: '공정 단가를 낮추기 위해 2년 추가 연구를 승인한다', note: '지출이 이어지지만 압도적 기술 격차를 노립니다.', effects: { cash: -1.5, valuation: 2.8, trust: 3, morale: 5, division: 9 } },
+          { title: '반고체 하이브리드 셀로 중간 상용화를 택한다', note: '현실적 원가로 점진적 성능 향상을 이룹니다.', effects: { cash: -0.6, valuation: 1.9, trust: 4, morale: 3, division: 6 } },
+          { title: '전고체 투자를 축소하고 기존 리튬이온을 개량한다', note: '단기 수익은 안정되지만 차세대 경쟁에서 뒤처질 수 있습니다.', effects: { cash: 0.8, valuation: -1.0, trust: -1, morale: -4, division: -4 } }
+        ]
+      },
+      {
+        sector: '해외 시장 (15/25)',
+        division: 'mobility',
+        title: '동남아·중남미 시장에서 초저가 전기차 공세가 거셉니다',
+        description: '경쟁사가 파격적인 저가 모델을 내놓으며 점유율을 빠르게 빼앗고 있습니다.',
+        options: [
+          { title: '현지 조립 보급형 모델과 8년 배터리 보증을 내건다', note: '가격과 품질 신뢰를 동시에 방어합니다.', effects: { cash: -1.0, valuation: 2.3, trust: 5, morale: 2, division: 6 } },
+          { title: '배터리 구독(BaaS) 모델로 초기 구매가를 낮춘다', note: '초기 문턱을 낮추고 장기 구독 수익을 만듭니다.', effects: { cash: -0.5, valuation: 2.6, trust: 3, morale: 2, division: 5 } },
+          { title: '마진을 포기하고 무리한 가격 인하 경쟁을 벌인다', note: '판매량은 지키지만 분기 현금이 크게 감소합니다.', effects: { cash: -1.8, valuation: 1.9, trust: 1, morale: -3, division: 2 } }
+        ]
+      },
+      {
+        sector: '생산·안전 (16/25)',
+        division: 'intelligence',
+        title: '배터리 팩 조립 공장에서 교대 근무 피로도가 높아졌습니다',
+        description: '연속 증산으로 현장 숙련공들의 피로가 누적되어 경미한 공정 실수가 늘고 있습니다.',
+        options: [
+          { title: '휴식 주간 도입과 작업 보조 로봇을 배치한다', note: '안전과 팀 사기를 회복해 장기 생산성을 지킵니다.', effects: { cash: -0.9, valuation: 1.2, trust: 3, morale: 11, division: 5 } },
+          { title: '고위험 공정 위주로 인력 순환 배치를 실시한다', note: '큰 지출 없이 현장 부담을 분산시킵니다.', effects: { cash: -0.2, valuation: 0.7, trust: 2, morale: 6, division: 3 } },
+          { title: '성과급만 걸고 생산 목표를 상향한다', note: '당장은 많이 만들지만 이직과 사고 위험이 커집니다.', effects: { cash: 0.5, valuation: 1.5, trust: -4, morale: -10, division: -4 } }
+        ]
+      },
+      {
+        sector: '탄소 중립 (17/25)',
+        division: 'mobility',
+        title: '글로벌 고객사가 공장 재생에너지 100% 전환을 요구했습니다',
+        description: 'RE100 달성을 입증하지 못하면 주요 공공·법인 납품 입찰에서 감점을 받게 됩니다.',
+        options: [
+          { title: '공장 지붕 태양광과 ESS 자가발전 설비를 구축한다', note: '초기 투자로 장기 전기료 절감과 친환경 인증을 얻습니다.', effects: { cash: -1.2, valuation: 2.2, trust: 6, morale: 4, division: 6 } },
+          { title: '전력구매계약(PPA)으로 단계적 전환을 약정한다', note: '설비 부담을 줄이며 기준을 충족합니다.', effects: { cash: -0.5, valuation: 1.5, trust: 4, morale: 2, division: 4 } },
+          { title: '전환 비용 부담을 이유로 대응을 보류한다', note: '현금은 아끼지만 해외 공공 입찰에서 불리해집니다.', effects: { cash: 0.3, valuation: -1.1, trust: -6, morale: -1, division: -2 } }
+        ]
+      },
+      {
+        sector: '자율주행 (18/25)',
+        division: 'intelligence',
+        title: '도심 자율주행 로보택시 시범 면허 심사가 다가왔습니다',
+        description: '야간 빗길 인지 데이터가 부족한 상태에서 시범 운행 신청 마감일이 코앞입니다.',
+        options: [
+          { title: '악천후 주행 데이터를 더 모은 뒤 다음 회차에 신청한다', note: '안전을 증명한 뒤 신뢰를 바탕으로 진출합니다.', effects: { cash: -0.5, valuation: 1.1, trust: 7, morale: 3, division: 5 } },
+          { title: '주간·지정 노선 한정 조건부 면허로 시작한다', note: '위험을 통제하면서 실제 도로 데이터를 확보합니다.', effects: { cash: -0.6, valuation: 2.4, trust: 4, morale: 3, division: 7 } },
+          { title: '전 구간 운행 가능을 강조해 무리하게 신청한다', note: '기대감은 오르지만 사고 시 치명적 타격을 입습니다.', effects: { cash: 0.1, valuation: 3.1, trust: -9, morale: -4, division: -3 } }
+        ]
+      },
+      {
+        sector: '자원 순환 (19/25)',
+        division: 'mobility',
+        title: '초기 판매 차량들의 폐배터리 회수 시점이 도래했습니다',
+        description: '수명이 다한 차량용 배터리를 재사용 ESS로 바꿀지, 광물 추출 재활용에 집중할지 정해야 합니다.',
+        options: [
+          { title: '재사용 ESS 전환 + 광물 회수 통합 센터를 세운다', note: '순환경제 밸류체인을 내재화해 원자재 의존도를 낮춥니다.', effects: { cash: -1.3, valuation: 2.9, trust: 6, morale: 3, division: 8 } },
+          { title: '전문 재활용 기업과 합작 계약을 맺는다', note: '리스크를 분담하며 안정적 원료 회수망을 만듭니다.', effects: { cash: -0.5, valuation: 1.8, trust: 4, morale: 2, division: 5 } },
+          { title: '매각 수익만 챙기고 회수 사업은 하지 않는다', note: '단기 현금은 들어오지만 향후 환경 규제에 취약해집니다.', effects: { cash: 0.7, valuation: -0.6, trust: -4, morale: -1, division: -2 } }
+        ]
+      },
+      {
+        sector: '커뮤니티 (20/25)',
+        division: 'signal',
+        title: '운전자 커뮤니티에서 충전소 대기 줄 갈등이 커지고 있습니다',
+        description: '완충 후에도 자리를 비우지 않는 차량 때문에 충전소 이용자 불만이 급증했습니다.',
+        options: [
+          { title: '점거 수수료 도입과 실시간 대기 알림 앱을 개선한다', note: '회전율을 높여 다수 운전자의 만족도를 끌어올립니다.', effects: { cash: -0.4, valuation: 1.5, trust: 7, morale: 3, division: 6 } },
+          { title: '커뮤니티 회원 간 양보 포인트 보상 제도를 연다', note: '자발적 참여로 브랜드 호감도를 높입니다.', effects: { cash: -0.3, valuation: 1.2, trust: 5, morale: 4, division: 5 } },
+          { title: '충전소 운영 규정에 개입하지 않는다', note: '관리 비용은 없지만 충전 경험 평가가 하락합니다.', effects: { cash: 0.1, valuation: 0.2, trust: -7, morale: -2, division: -2 } }
+        ]
+      },
+      {
+        sector: '신규 투자 (21/25)',
+        division: 'mobility',
+        title: '대규모 초고속 800V 메가와트 충전 규격이 등장했습니다',
+        description: '대형 트럭과 차세대 전기차를 10분 만에 충전하는 규격에 동참할지 결정해야 합니다.',
+        options: [
+          { title: '800V 플랫폼 전환과 메가와트 충전기 개발에 투자한다', note: '기술 표준을 선도해 상용·고급 시장을 장악합니다.', effects: { cash: -1.6, valuation: 3.3, trust: 4, morale: 4, division: 9 } },
+          { title: '기존 400V 호환 어댑터 기술로 가성비를 지킨다', note: '개발비를 아끼면서 대중 시장 점유율을 방어합니다.', effects: { cash: -0.3, valuation: 1.4, trust: 3, morale: 2, division: 4 } },
+          { title: '시장 표준이 확정될 때까지 관망한다', note: '현금은 지키지만 선점 효과를 놓칠 수 있습니다.', effects: { cash: 0.4, valuation: -0.7, trust: -1, morale: -1, division: -3 } }
+        ]
+      },
+      {
+        sector: '글로벌 규제 (22/25)',
+        division: 'mobility',
+        title: '해외 주요국이 배터리 이력 여권(탄소·원산지 공개)을 의무화합니다',
+        description: '공급망 전체의 원산지와 탄소 배출량을 추적해 디지털 인증서를 제출해야 합니다.',
+        options: [
+          { title: '블록체인 기반 공급망 이력 추적 시스템을 구축한다', note: '수출 규제를 완벽히 통과하고 ESG 신뢰를 높입니다.', effects: { cash: -0.8, valuation: 2.0, trust: 7, morale: 2, division: 6 } },
+          { title: '핵심 부품 1차 협력사부터 단계적으로 적용한다', note: '필수 수출 물량 위주로 비용을 절감해 대응합니다.', effects: { cash: -0.4, valuation: 1.3, trust: 4, morale: 2, division: 4 } },
+          { title: '수출 물량을 줄이고 내수 시장에 집중한다', note: '당장 시스템 비용은 없지만 성장 한계에 부딪힙니다.', effects: { cash: 0.2, valuation: -1.5, trust: -3, morale: -2, division: -3 } }
+        ]
+      },
+      {
+        sector: '브랜드 리콜 (23/25)',
+        division: 'mobility',
+        title: '특정 연식 차량의 브레이크 소프트웨어 미세 지연이 발견됐습니다',
+        description: '실제 사고는 없었지만 극단적 조건에서 제동 응답이 0.2초 늦어질 수 있습니다.',
+        options: [
+          { title: '전 차량 자발적 리콜과 무선(OTA) 즉시 패치를 단행한다', note: '단기 비용은 들지만 투명한 안전 기업으로 각인됩니다.', effects: { cash: -1.1, valuation: 1.5, trust: 10, morale: 5, division: 6 } },
+          { title: '정기 점검 방문 시 무상 업데이트를 진행한다', note: '조용히 해결하지만 언론 보도 시 역풍 우려가 있습니다.', effects: { cash: -0.4, valuation: 0.8, trust: -2, morale: 1, division: 3 } },
+          { title: '정상 범위라 판단하고 별도 공지를 하지 않는다', note: '비용은 없지만 추후 결함 은폐 논란 위험이 큽니다.', effects: { cash: 0.2, valuation: 0.3, trust: -12, morale: -6, division: -4 } }
+        ]
+      },
+      {
+        sector: '차세대 에너지 (24/25)',
+        division: 'mobility',
+        title: '초대형 산업단지 마이크로그리드 독점 구축 제안이 왔습니다',
+        description: '태양광, 대용량 ESS, 전기 상용차 관제를 하나로 묶어 10년 운영하는 대형 프로젝트입니다.',
+        options: [
+          { title: '전담 에너지 자회사를 꾸려 턴키로 수주한다', note: '차량 제조사를 넘어 종합 에너지 기업으로 도약합니다.', effects: { cash: -1.5, valuation: 3.8, trust: 5, morale: 4, division: 9 } },
+          { title: 'ESS 하드웨어와 관제 소프트웨어만 공급한다', note: '안정적인 마진을 챙기며 운영 리스크를 줄입니다.', effects: { cash: 0.6, valuation: 2.2, trust: 3, morale: 2, division: 5 } },
+          { title: '차량 생산에 집중하기 위해 거절한다', note: '본업 안정성은 지키지만 대형 성장 기회를 넘깁니다.', effects: { cash: 0.2, valuation: -0.5, trust: 0, morale: 1, division: 1 } }
+        ]
+      },
+      {
+        sector: '결산 전략 (25/25)',
+        division: 'mobility',
+        title: '25분기 결산을 앞두고 차세대 주력 전략을 확정해야 합니다',
+        description: '6년여의 여정을 마무리하며 회사의 현금 여력, 주가 가치, 고객 신뢰 중 최종 방향을 결정합니다.',
+        options: [
+          { title: '글로벌 배터리·모빌리티 통합 생태계를 완성한다', note: '대규모 투자로 미래 기업가치를 극대화합니다.', effects: { cash: -1.0, valuation: 4.5, trust: 4, morale: 4, division: 8 } },
+          { title: '주주 환원과 부채 축소로 재무 건전성을 다진다', note: '현금 이익과 시장 신뢰를 탄탄히 굳힙니다.', effects: { cash: 2.4, valuation: 1.8, trust: 6, morale: 4, division: 4 } },
+          { title: '고객 무상 보증 확대와 임직원 특별 보너스를 지급한다', note: '신뢰와 사기를 최고조로 끌어올리며 유종의 미를 거둡니다.', effects: { cash: -0.8, valuation: 1.6, trust: 9, morale: 10, division: 5 } }
+        ]
+      }
+    ],
+
+    ai_robotics: [
+      {
+        sector: 'AI·로봇 (1/25)',
+        division: 'intelligence',
+        title: '새 AI 모델 학습에 이용할 데이터 동의 기준을 정해야 합니다',
+        description: '이용자 대화 로그를 학습에 활용할지, 명시적 동의와 비식별 검증을 먼저 만들지 결정해야 합니다.',
+        options: [
+          { title: '명확한 동의와 안전 검증 체계를 먼저 구축한다', note: '출시는 늦어져도 데이터 신뢰를 단단히 지킵니다.', effects: { cash: -0.8, valuation: 1.4, trust: 8, morale: 4, division: 6 } },
+          { title: '참여를 희망한 소수 그룹에 단계적으로 공개한다', note: '반응을 보며 학습 범위와 품질을 조절합니다.', effects: { cash: -0.4, valuation: 2.1, trust: 4, morale: 2, division: 7 } },
+          { title: '설명 없이 최대한 빠르게 대규모 학습을 돌린다', note: '성능은 빨리 오르지만 개인정보 논란 위험이 큽니다.', effects: { cash: 0.4, valuation: 3.1, trust: -10, morale: -4, division: 2 } }
+        ]
+      },
+      {
+        sector: '로봇 공정 (2/25)',
+        division: 'intelligence',
+        title: '물류창고 시범 로봇에서 비정형 박스 처리 오류가 발생했습니다',
+        description: '규격 박스는 빠르지만 찌그러진 택배 상자를 집을 때 파손율이 올라갑니다.',
+        options: [
+          { title: '촉각 센서 보정과 현장 작업자 협업 모드를 추가한다', note: '사람과 로봇의 역할 분담으로 정확도를 높입니다.', effects: { cash: -0.7, valuation: 1.6, trust: 4, morale: 6, division: 7 } },
+          { title: '정형 화물 라인에만 제한 배치해 실적을 쌓는다', note: '검증된 영역부터 안정적으로 매출을 만듭니다.', effects: { cash: -0.2, valuation: 1.4, trust: 4, morale: 3, division: 5 } },
+          { title: '파손 보상을 감수하고 전 구역에 즉시 투입한다', note: '설치 대수는 늘지만 현장 불만과 배상비가 커집니다.', effects: { cash: 0.3, valuation: 2.3, trust: -7, morale: -6, division: -2 } }
+        ]
+      },
+      {
+        sector: 'AI 컴퓨팅 (3/25)',
+        division: 'intelligence',
+        title: 'AI 컴퓨터 칩 발열로 장시간 추론 시 속도가 떨어집니다',
+        description: '고성능 연산 가속기를 풀가동하면 2시간 뒤 클럭이 자동 제한됩니다.',
+        options: [
+          { title: '액체 냉각 모듈과 전력 효율 펌웨어를 새로 설계한다', note: '제조 단가는 올라도 전문가 고객이 만족합니다.', effects: { cash: -1.1, valuation: 2.5, trust: 5, morale: 3, division: 8 } },
+          { title: '저전력 NPU 모드를 추가해 용도별 선택권을 준다', note: '발열을 관리하며 다양한 개발팀을 공략합니다.', effects: { cash: -0.4, valuation: 1.7, trust: 4, morale: 3, division: 6 } },
+          { title: '단기 벤치마크 수치만 홍보하며 그대로 출시한다', note: '초기 판매는 쉽지만 실사용 후 환불 요청이 늡니다.', effects: { cash: 0.6, valuation: 1.8, trust: -8, morale: -4, division: -3 } }
+        ]
+      },
+      {
+        sector: 'AI 안전성 (4/25)',
+        division: 'intelligence',
+        title: '업무용 AI 도우미의 오답(환각) 신고가 증가했습니다',
+        description: '응답 속도는 빨라졌지만 존재하지 않는 사내 규정을 지어내는 사례가 보고됐습니다.',
+        options: [
+          { title: '출처 검증과 불확실 시 답변 보류 단계를 넣는다', note: '약간 느려져도 기업 고객의 신뢰를 확보합니다.', effects: { cash: -0.6, valuation: 1.6, trust: 8, morale: 3, division: 7 } },
+          { title: '정확도 평가를 통과한 업무 영역만 순차 개방한다', note: '부서별 특화 검증으로 품질과 비용을 맞춥니다.', effects: { cash: -0.35, valuation: 1.8, trust: 5, morale: 2, division: 6 } },
+          { title: '체감 속도 유지를 위해 검증 단계를 생략한다', note: '추론 비용은 줄지만 중대 오답 사고 위험이 남습니다.', effects: { cash: 0.5, valuation: 2.0, trust: -9, morale: -3, division: -1 } }
+        ]
+      },
+      {
+        sector: '휴머노이드 (5/25)',
+        division: 'intelligence',
+        title: '휴머노이드 로봇이 사람과 같은 통로에서 일해야 합니다',
+        description: '제조 현장에서 작업자와 로봇이 근접 교차할 때 돌발 정지 기준을 정해야 합니다.',
+        options: [
+          { title: '힘 제한 구동기 + 3중 라이다 비상 정지를 의무화한다', note: '작업 속도는 줄지만 인명 안전 기준을 완벽히 맞춥니다.', effects: { cash: -0.9, valuation: 2.0, trust: 8, morale: 6, division: 7 } },
+          { title: '로봇 전용 야간 교대 구역부터 실전 투입한다', note: '안전 위험을 피하면서 장기 구동 데이터를 모읍니다.', effects: { cash: -0.3, valuation: 1.7, trust: 4, morale: 4, division: 5 } },
+          { title: '작업 속도를 위해 안전 센서의 민감도를 낮춘다', note: '생산성은 오르지만 안전사고 발생 시 치명적입니다.', effects: { cash: 0.4, valuation: 2.6, trust: -10, morale: -8, division: -4 } }
+        ]
+      },
+      {
+        sector: '인재 확보 (6/25)',
+        division: 'intelligence',
+        title: '핵심 AI 리서처들이 경쟁사의 거액 스카우트 제안을 받았습니다',
+        description: '최신 멀티모달 아키텍처를 이끄는 핵심 인력들이 이직을 고민하고 있습니다.',
+        options: [
+          { title: '연구 자율권과 장기 주식 보상을 대폭 확대한다', note: '현금·지분 비용이 들지만 핵심 기술력을 지킵니다.', effects: { cash: -1.1, valuation: 2.2, trust: 2, morale: 12, division: 8 } },
+          { title: '오픈소스 학술 발표 허용과 컴퓨팅 자원을 우선 배정한다', note: '연구자 만족도를 높여 팀 이탈을 막습니다.', effects: { cash: -0.5, valuation: 1.6, trust: 3, morale: 8, division: 6 } },
+          { title: '기존 보상을 유지하고 빈자리는 신입 채용으로 채운다', note: '단기 인건비는 아끼지만 개발 역량이 흔들립니다.', effects: { cash: 0.4, valuation: -1.2, trust: -1, morale: -10, division: -7 } }
+        ]
+      },
+      {
+        sector: '데이터센터 (7/25)',
+        division: 'intelligence',
+        title: 'GPU 클러스터 전력 요금과 클라우드 비용이 급증했습니다',
+        description: '모델 크기가 커지면서 추론 비용이 매출 성장 속도를 앞지르고 있습니다.',
+        options: [
+          { title: '모델 경량화(양자화)와 자체 추론 칩 최적화에 투자한다', note: '초기 개발비 후 분기별 운영 비용을 크게 절감합니다.', effects: { cash: -1.0, valuation: 2.6, trust: 2, morale: 3, division: 8 } },
+          { title: '사용량 기반 유료 티어를 신설해 수익 구조를 개선한다', note: '무료 사용자 반발은 있지만 현금 흐름이 회복됩니다.', effects: { cash: 1.2, valuation: 1.4, trust: -2, morale: 1, division: 3 } },
+          { title: '시장 점유율을 위해 적자를 감수하고 무제한 무료를 유지한다', note: '이용자는 늘지만 잔고가 빠르게 줄어듭니다.', effects: { cash: -1.7, valuation: 3.1, trust: 4, morale: 1, division: 2 } }
+        ]
+      },
+      {
+        sector: '의료·돌봄 (8/25)',
+        division: 'intelligence',
+        title: '대형 병원이 환자 이송·간호 보조 로봇 공동 개발을 제안했습니다',
+        description: '규제 인증에 시간이 오래 걸리지만 성공 시 고부가 의료 로봇 시장을 선점할 수 있습니다.',
+        options: [
+          { title: '의료기기 인증 전담팀을 꾸려 정식 임상에 들어간다', note: '시간과 비용이 들지만 높은 진입 장벽을 구축합니다.', effects: { cash: -1.2, valuation: 2.7, trust: 7, morale: 4, division: 8 } },
+          { title: '물품·약품 배송 등 비대면 보조 업무부터 납품한다', note: '규제 부담이 적은 영역으로 빠르게 병원 레퍼런스를 쌓습니다.', effects: { cash: -0.3, valuation: 1.7, trust: 4, morale: 3, division: 5 } },
+          { title: '인허가 지연을 이유로 계약을 포기한다', note: '비용은 아끼지만 공공·의료 시장 확장을 놓칩니다.', effects: { cash: 0.2, valuation: -0.6, trust: -1, morale: -2, division: -2 } }
+        ]
+      },
+      {
+        sector: '오픈소스 전략 (9/25)',
+        division: 'signal',
+        title: '차세대 경량 AI 모델을 오픈소스로 공개할지 논쟁 중입니다',
+        description: '개발자 생태계를 빠르게 키울 수 있지만 경쟁사도 우리 모델을 가져다 쓸 수 있습니다.',
+        options: [
+          { title: '가중치는 공개하되 상업용 대기업 라이선스를 분리한다', note: '개발자 호응과 수익성을 동시에 챙깁니다.', effects: { cash: 0.4, valuation: 2.8, trust: 6, morale: 5, division: 7 } },
+          { title: '학술·비영리 연구용으로만 제한 공개한다', note: '브랜드 신뢰를 높이면서 핵심 상업 기술을 보호합니다.', effects: { cash: -0.2, valuation: 1.8, trust: 5, morale: 4, division: 5 } },
+          { title: '완전 비공개 API 독점 전략으로 간다', note: '기술 유출은 막지만 개발자 커뮤니티 지지가 줄어듭니다.', effects: { cash: 0.7, valuation: 1.2, trust: -3, morale: -2, division: 2 } }
+        ]
+      },
+      {
+        sector: '저작권·윤리 (10/25)',
+        division: 'signal',
+        title: '창작자 협회가 AI 학습 데이터 저작권 보상을 요구했습니다',
+        description: '소송으로 비화할 경우 서비스 이미지 타격과 법적 리스크가 커질 수 있습니다.',
+        options: [
+          { title: '공식 라이선스 계약을 맺고 창작자 수익 배분을 도입한다', note: '비용이 들지만 합법적이고 지속 가능한 모델을 세웁니다.', effects: { cash: -1.1, valuation: 1.8, trust: 9, morale: 4, division: 5 } },
+          { title: '합성 데이터 및 퍼블릭 도메인 중심으로 학습을 전환한다', note: '분쟁 위험을 피하고 데이터 정제 기술을 키웁니다.', effects: { cash: -0.6, valuation: 1.6, trust: 5, morale: 2, division: 6 } },
+          { title: '공정 이용을 주장하며 법적 대응을 강행한다', note: '초기 비용은 아끼지만 사회적 반발과 불매 위험이 있습니다.', effects: { cash: 0.3, valuation: 0.8, trust: -9, morale: -4, division: -2 } }
+        ]
+      },
+      {
+        sector: '자동화 설비 (11/25)',
+        division: 'intelligence',
+        title: '새 로봇 조립 장비의 교대별 오차가 보고됐습니다',
+        description: '생산 속도는 빨라졌지만 작업 교대마다 센서 영점이 미세하게 어긋납니다.',
+        options: [
+          { title: '자동 영점 보정과 작업자 확인 단계를 함께 둔다', note: '불량을 막고 현장 신뢰도를 높입니다.', effects: { cash: -0.6, valuation: 1.5, trust: 4, morale: 5, division: 6 } },
+          { title: '시범 라인 한 곳에서 원인을 먼저 정밀 분석한다', note: '범위를 좁혀 안전하게 개선합니다.', effects: { cash: -0.35, valuation: 1.7, trust: 3, morale: 3, division: 7 } },
+          { title: '목표 생산량 달성을 위해 점검을 생략한다', note: '당장 출하량은 늘지만 사후 불량 수리비가 폭증합니다.', effects: { cash: 0.5, valuation: 2.2, trust: -8, morale: -6, division: -4 } }
+        ]
+      },
+      {
+        sector: '엣지 AI (12/25)',
+        division: 'intelligence',
+        title: '인터넷 없이 작동하는 온디바이스 AI 단말기 수요가 늘었습니다',
+        description: '보안이 중요한 방산·금융·원격 공장에서 외부 서버 연결 없는 AI 컴퓨터를 요청합니다.',
+        options: [
+          { title: '전용 보안 칩을 탑재한 오프라인 AI 워크스테이션을 출시한다', note: '고가 프리미엄 시장에서 높은 마진을 확보합니다.', effects: { cash: -0.9, valuation: 2.9, trust: 6, morale: 3, division: 8 } },
+          { title: '기존 AI 컴퓨터에 오프라인 추론 소프트웨어만 탑재한다', note: '적은 개발비로 빠르게 시장 수요에 대응합니다.', effects: { cash: -0.2, valuation: 1.6, trust: 4, morale: 2, division: 5 } },
+          { title: '클라우드 구독 모델 보호를 위해 거절한다', note: '기존 수익 구조는 유지되지만 신규 B2B 기회를 놓칩니다.', effects: { cash: 0.3, valuation: -0.8, trust: -2, morale: -1, division: -2 } }
+        ]
+      },
+      {
+        sector: '에이전트 보안 (13/25)',
+        division: 'intelligence',
+        title: '업무용 AI가 사용자 권한 밖의 문서를 조회할 뻔한 버그가 발견됐습니다',
+        description: '내부 테스트 중 접근 제어 필터가 특정 복합 질문에서 우회되는 취약점이 나타났습니다.',
+        options: [
+          { title: '즉시 기능을 임시 중단하고 외부 보안 감사를 받는다', note: '신뢰가 생명인 기업용 AI의 원칙을 지킵니다.', effects: { cash: -0.8, valuation: 1.1, trust: 10, morale: 4, division: 6 } },
+          { title: '핫픽스 패치 후 관련 로그를 전수 점검한다', note: '빠르게 보완하고 고객사에 투명하게 보고합니다.', effects: { cash: -0.3, valuation: 1.5, trust: 6, morale: 3, division: 5 } },
+          { title: '조용히 수정만 하고 공지하지 않는다', note: '당장 이탈은 막지만 추후 유출 시 신뢰가 붕괴됩니다.', effects: { cash: 0.2, valuation: 0.9, trust: -11, morale: -5, division: -3 } }
+        ]
+      },
+      {
+        sector: '대규모 수주 (14/25)',
+        division: 'intelligence',
+        title: '글로벌 전자 제조사가 휴머노이드 로봇 2,000대 도입을 검토 중입니다',
+        description: '24시간 연속 가동 시 관절 액추에이터 내구성과 교체 주기를 보증해야 합니다.',
+        options: [
+          { title: '핵심 관절 부품을 티타늄·고내구 베어링으로 업그레이드한다', note: '단가는 오르지만 2,000대 본계약을 따냅니다.', effects: { cash: -1.3, valuation: 3.6, trust: 5, morale: 4, division: 9 } },
+          { title: '예비 부품 풀과 월 정액 유지보수 계약으로 제안한다', note: '고정 서비스 수익 모델을 확보합니다.', effects: { cash: 0.5, valuation: 2.5, trust: 4, morale: 2, division: 6 } },
+          { title: '가동 시간을 제한하는 조건으로 단가를 낮춘다', note: '수주 가능성은 떨어지지만 보증 리스크를 줄입니다.', effects: { cash: 0.2, valuation: 0.6, trust: 0, morale: 1, division: 2 } }
+        ]
+      },
+      {
+        sector: '음성·로봇 UX (15/25)',
+        division: 'signal',
+        title: '소음이 큰 공장에서 로봇 음성 명령 인식률이 떨어집니다',
+        description: '기계음 속에서 작업자 지시를 오인식해 다른 선반으로 이동하는 사례가 나왔습니다.',
+        options: [
+          { title: '지향성 마이크 어레이 + 제스처/태블릿 확인을 추가한다', note: '현장 작업 환경에 맞춘 멀티모달 제어를 완성합니다.', effects: { cash: -0.6, valuation: 1.8, trust: 5, morale: 5, division: 7 } },
+          { title: '소음 환경 전용 호출어와 단순 명령셋으로 제한한다', note: '적은 비용으로 오작동을 줄입니다.', effects: { cash: -0.2, valuation: 1.2, trust: 4, morale: 3, division: 4 } },
+          { title: '방음 환경을 갖추는 것은 고객사 몫으로 넘긴다', note: '비용은 아끼지만 현장 도입이 지연됩니다.', effects: { cash: 0.2, valuation: -0.4, trust: -6, morale: -3, division: -2 } }
+        ]
+      },
+      {
+        sector: '노사·사회 (16/25)',
+        division: 'signal',
+        title: '자동화 도입으로 기존 현장 인력의 일자리 불안 여론이 커졌습니다',
+        description: '로봇 도입 기업과 지역 사회에서 기술 실업에 대한 우려의 목소리가 나옵니다.',
+        options: [
+          { title: '로봇 관제·유지보수 직무 전환 교육 프로그램을 운영한다', note: '사람과 AI가 공존하는 모범 사례로 브랜드 가치를 높입니다.', effects: { cash: -0.8, valuation: 1.8, trust: 8, morale: 7, division: 5 } },
+          { title: '위험·기피 작업 대체 효과 데이터를 중심으로 설득한다', note: '안전 개선 가치를 알리며 이해관계를 조율합니다.', effects: { cash: -0.2, valuation: 1.3, trust: 4, morale: 2, division: 3 } },
+          { title: '인건비 절감 효과만 강조해 마케팅한다', note: '일부 투자자는 좋아하지만 사회적 반감이 커집니다.', effects: { cash: 0.4, valuation: 2.0, trust: -8, morale: -5, division: 1 } }
+        ]
+      },
+      {
+        sector: '반도체 공급 (17/25)',
+        division: 'intelligence',
+        title: '파운드리 공정 가격 인상으로 AI 컴퓨터 원가가 올랐습니다',
+        description: '최신 미세공정 웨이퍼 할당 비용이 25% 급등했습니다.',
+        options: [
+          { title: '칩렛(Chiplet) 분산 설계로 수율과 원가를 동시에 잡는다', note: '설계 난이도는 높지만 장기 원가 경쟁력을 확보합니다.', effects: { cash: -1.2, valuation: 2.8, trust: 3, morale: 3, division: 9 } },
+          { title: '구형 공정 보조 칩과 혼합 구성해 가격을 방어한다', note: '가성비 라인업을 지켜 판매량을 유지합니다.', effects: { cash: -0.4, valuation: 1.5, trust: 3, morale: 2, division: 5 } },
+          { title: '제품 가격을 대폭 올려 마진만 방어한다', note: '단기 현금은 유지되지만 주문량이 줄어듭니다.', effects: { cash: 0.8, valuation: -0.9, trust: -5, morale: -2, division: -2 } }
+        ]
+      },
+      {
+        sector: '초거대 학습 (18/25)',
+        division: 'intelligence',
+        title: '차세대 물리 세계 모델(Physical AI) 학습에 착수할 시점입니다',
+        description: '로봇이 물리 법칙을 이해하고 처음 보는 도구도 다루게 하려면 시뮬레이션 클러스터가 필요합니다.',
+        options: [
+          { title: '가상 물리 시뮬레이션 팜을 자체 구축한다', note: '로봇 지능의 격차를 벌리는 핵심 자산이 됩니다.', effects: { cash: -1.8, valuation: 3.9, trust: 4, morale: 5, division: 10 } },
+          { title: '실제 공장 영상 데이터와 합성 데이터를 조합해 경량 학습한다', note: '비용 효율적으로 현장 적응력을 높입니다.', effects: { cash: -0.7, valuation: 2.1, trust: 4, morale: 3, division: 6 } },
+          { title: '기존 규칙 기반 모션 제어에만 집중한다', note: '투자 리스크는 없지만 범용 로봇 경쟁에서 밀립니다.', effects: { cash: 0.6, valuation: -1.4, trust: 0, morale: -3, division: -4 } }
+        ]
+      },
+      {
+        sector: '고객 지원 (19/25)',
+        division: 'signal',
+        title: '기업 고객들이 AI 도입 후 사내 맞춤 튜닝 지원을 요청합니다',
+        description: '단순 소프트웨어 제공을 넘어 전담 엔지니어 파견을 원하는 기업이 늘었습니다.',
+        options: [
+          { title: '전담 AI 컨설팅·구축(FDE) 조직을 신설한다', note: '객단가 높은 엔터프라이즈 계약을 대거 따냅니다.', effects: { cash: -0.9, valuation: 2.7, trust: 7, morale: 3, division: 7 } },
+          { title: '셀프 파인튜닝 노코드 스튜디오를 배포한다', note: '인력 투입 없이 고객 스스로 모델을 맞추게 합니다.', effects: { cash: -0.4, valuation: 2.2, trust: 5, morale: 4, division: 6 } },
+          { title: '표준 제품만 판매하고 맞춤 지원은 거절한다', note: '비용은 아끼지만 대형 고객 이탈이 발생합니다.', effects: { cash: 0.3, valuation: -0.8, trust: -6, morale: -1, division: -2 } }
+        ]
+      },
+      {
+        sector: '원격 관제 (20/25)',
+        division: 'orbital',
+        title: '오지 광산·플랜트에서 위성 통신 연동 원격 로봇을 요청했습니다',
+        description: '통신 지연이 있는 환경에서도 안전하게 원격 조종과 자율 복귀가 작동해야 합니다.',
+        options: [
+          { title: '지연 보정 예측 제어와 로컬 비상 정지 프로토콜을 만든다', note: '극한 환경 로봇 시장까지 사업 영역을 넓힙니다.', effects: { cash: -0.8, valuation: 2.4, trust: 5, morale: 3, division: 7 } },
+          { title: '오빗 랩과 협업해 전용 통신 패키지로 납품한다', note: '사내 부서 간 시너지로 경쟁 우위를 만듭니다.', effects: { cash: -0.4, valuation: 2.0, trust: 4, morale: 4, division: 6 } },
+          { title: '저지연 유선/와이파이 환경만 지원하기로 한다', note: '개발 부담은 줄지만 고수익 특수 시장을 놓칩니다.', effects: { cash: 0.2, valuation: -0.5, trust: -2, morale: 0, division: -2 } }
+        ]
+      },
+      {
+        sector: '가정용 로봇 (21/25)',
+        division: 'intelligence',
+        title: '가정용 집안일 로봇 베타 테스트에서 사생활 촬영 우려가 나왔습니다',
+        description: '비전 카메라가 집 안을 돌아다니며 찍는 영상 처리 방식에 소비자가 민감합니다.',
+        options: [
+          { title: '모든 영상을 기기 내부에서만 처리하고 클라우드 전송을 차단한다', note: '연산 부담은 늘지만 완벽한 프라이버시 신뢰를 얻습니다.', effects: { cash: -0.9, valuation: 2.3, trust: 10, morale: 4, division: 7 } },
+          { title: '물리적 카메라 셔터와 작동 LED 표시를 강화한다', note: '직관적인 안심 장치를 제공합니다.', effects: { cash: -0.3, valuation: 1.5, trust: 6, morale: 3, division: 4 } },
+          { title: '성능 향상을 위해 클라우드 영상 전송을 기본값으로 둔다', note: '학습 데이터는 얻지만 사생활 침해 비판을 받습니다.', effects: { cash: 0.4, valuation: 1.6, trust: -11, morale: -4, division: 0 } }
+        ]
+      },
+      {
+        sector: '글로벌 표준 (22/25)',
+        division: 'intelligence',
+        title: '국제 로봇 안전 인증 위원회가 새 표준 제정에 참여를 요청했습니다',
+        description: '표준 제정에 참여하면 우리 기술 규격이 업계 표준이 될 수 있습니다.',
+        options: [
+          { title: '핵심 안전 프로토콜을 오픈 표준으로 기고한다', note: '글로벌 주도권과 규제 대응 우위를 동시에 얻습니다.', effects: { cash: -0.5, valuation: 2.5, trust: 7, morale: 5, division: 7 } },
+          { title: '참관은 하되 독자 규격과 특허를 유지한다', note: '기술 독점력은 지키지만 호환성 논란이 남습니다.', effects: { cash: -0.1, valuation: 1.1, trust: 1, morale: 1, division: 3 } },
+          { title: '불참하고 상용 제품 출시 속도에만 집중한다', note: '추후 바뀐 국제 규격에 재설계 비용이 들 수 있습니다.', effects: { cash: 0.3, valuation: 0.4, trust: -4, morale: -2, division: -3 } }
+        ]
+      },
+      {
+        sector: '전력·친환경 AI (23/25)',
+        division: 'mobility',
+        title: 'AI 데이터센터의 막대한 전력 소모에 환경 단체가 문제를 제기했습니다',
+        description: '탄소 발자국 감축과 폐열 재활용 계획을 밝히라는 요구가 거셉니다.',
+        options: [
+          { title: 'ESS 연동 재생에너지 팜과 수냉식 폐열 난방을 도입한다', note: '친환경 컴퓨팅 선도 기업으로 평가가 급상승합니다.', effects: { cash: -1.3, valuation: 2.6, trust: 8, morale: 4, division: 7 } },
+          { title: '에너지 효율(TOPS/W) 리포트를 분기별로 투명 공개한다', note: '기술적 개선 노력을 구체적 수치로 증명합니다.', effects: { cash: -0.3, valuation: 1.4, trust: 5, morale: 2, division: 4 } },
+          { title: '기술 발전의 불가피한 비용이라며 무대응한다', note: '단기 지출은 없지만 기업 평판이 하락합니다.', effects: { cash: 0.2, valuation: -0.7, trust: -8, morale: -2, division: -2 } }
+        ]
+      },
+      {
+        sector: '로봇 구독 (24/25)',
+        division: 'intelligence',
+        title: '중소 제조사를 위한 RaaS(로봇 구독 서비스) 상품 출시를 검토 중입니다',
+        description: '초기 도입비 수억 원 대신 월 구독료로 로봇을 빌려주는 모델입니다.',
+        options: [
+          { title: '초기 자본을 투입해 RaaS 리스 금융 자회사를 세운다', note: '당장 현금은 많이 들지만 중소 시장이 폭발적으로 열립니다.', effects: { cash: -1.6, valuation: 3.9, trust: 5, morale: 4, division: 8 } },
+          { title: '시중 은행·리스사와 제휴해 수수료 모델로 출시한다', note: '현금 부담 없이 구독형 판매를 시작합니다.', effects: { cash: 0.5, valuation: 2.4, trust: 4, morale: 2, division: 5 } },
+          { title: '일시불 판매만 고수해 빠른 현금 회수를 택한다', note: '재무는 편하지만 고객층 확대가 더딥니다.', effects: { cash: 0.9, valuation: 0.7, trust: -1, morale: 0, division: 2 } }
+        ]
+      },
+      {
+        sector: '결산 전략 (25/25)',
+        division: 'intelligence',
+        title: '25분기 결산: 차세대 AI·로봇 비전을 시장에 증명할 시간입니다',
+        description: '6년간 축적한 AI와 로봇 역량을 바탕으로 최종 성과를 확정하는 선택을 내려야 합니다.',
+        options: [
+          { title: '완전 자율 팩토리·범용 AI 통합 플랫폼을 선포한다', note: '미래 기술 가치와 성장 잠재력을 최고치로 끌어올립니다.', effects: { cash: -1.0, valuation: 4.8, trust: 4, morale: 5, division: 9 } },
+          { title: '엔터프라이즈 수익을 정산해 견실한 흑자 체제를 다진다', note: '현금 이익과 재무 건전성 점수를 크게 높입니다.', effects: { cash: 2.5, valuation: 2.0, trust: 5, morale: 4, division: 4 } },
+          { title: 'AI 안전 기금과 연구진·고객 감사 패키지를 집행한다', note: '최고 수준의 고객 신뢰와 팀 사기로 마무리합니다.', effects: { cash: -0.7, valuation: 1.8, trust: 10, morale: 10, division: 5 } }
+        ]
+      }
+    ],
+
+    space_telecom: [
+      {
+        sector: '우주 사업 (1/25)',
+        division: 'orbital',
+        title: '첫 민간 화물선 발사 계약이 도착했습니다',
+        description: '1단 엔진 재점화 착륙 시험까지 통과하면 상업 화물 계약을 따낼 수 있습니다.',
+        options: [
+          { title: '재사용 회수 시험에 과감히 더 투자한다', note: '시험 발사를 늘려 장기적인 발사 단가를 획기적으로 낮춥니다.', effects: { cash: -1.5, valuation: 3.2, trust: 3, morale: 3, division: 10 } },
+          { title: '검증된 일회성 안전 마진으로 첫 계약을 수락한다', note: '현재 기술로 확실한 성공을 먼저 증명합니다.', effects: { cash: -0.4, valuation: 1.6, trust: 5, morale: 2, division: 5 } },
+          { title: '투자를 멈추고 현금 유동성부터 지킨다', note: '현금은 남지만 우주 사업 확장 시기를 놓칩니다.', effects: { cash: 0.8, valuation: -1.4, trust: -1, morale: -2, division: -5 } }
+        ]
+      },
+      {
+        sector: '발사 시험 (2/25)',
+        division: 'orbital',
+        title: '극저온 추진제 밸브 센서에서 미세한 압력 편차가 감지됐습니다',
+        description: '허용 오차 안쪽이지만 원인을 완전히 밝히려면 발사를 2주 미뤄야 합니다.',
+        options: [
+          { title: '원인을 찾을 때까지 발사를 연기하고 밸브를 분해 점검한다', note: '일정은 밀려도 발사 실패 위험을 원천 차단합니다.', effects: { cash: -0.7, valuation: 0.8, trust: 7, morale: 4, division: 6 } },
+          { title: '지상 연소 시험(Static Fire)을 1회 추가해 검증한다', note: '비용과 시간 부담을 나눠 근거 데이터를 확보합니다.', effects: { cash: -0.5, valuation: 1.8, trust: 4, morale: 2, division: 8 } },
+          { title: '허용 범위라 보고 예정대로 발사를 강행한다', note: '일정은 지키지만 공중 폭발 시 막대한 손실을 입습니다.', effects: { cash: 0.3, valuation: 2.0, trust: -9, morale: -4, division: -6 } }
+        ]
+      },
+      {
+        sector: '우주 통신 (3/25)',
+        division: 'signal',
+        title: '외딴 섬과 산간 지역의 위성 통신 시범 요청이 들어왔습니다',
+        description: '지상국 허가와 우천 시 신호 감쇠 보완 계획이 아직 초기 단계입니다.',
+        options: [
+          { title: '지상국 이중화와 비상 백업 경로를 함께 구축한다', note: '서비스를 늦추더라도 끊김 없는 연결 품질을 보장합니다.', effects: { cash: -0.8, valuation: 1.9, trust: 7, morale: 3, division: 7 } },
+          { title: '섬 지역 3곳에서 먼저 시범 단말기를 운영한다', note: '실제 악천후 데이터를 모아 품질을 개선합니다.', effects: { cash: -0.4, valuation: 1.7, trust: 4, morale: 3, division: 5 } },
+          { title: '허가 완료 전에 전국 선주문을 먼저 받는다', note: '계약금은 들어오지만 개통 지연 시 원성이 높아집니다.', effects: { cash: 0.6, valuation: 2.3, trust: -8, morale: -4, division: -3 } }
+        ]
+      },
+      {
+        sector: '회수 운용 (4/25)',
+        division: 'orbital',
+        title: '해상 바지선 회수 일정과 다음 발사 일정이 겹쳤습니다',
+        description: '재사용 로켓을 빠르게 다시 쏘려면 해상 회수선과 정비 시간을 단축해야 합니다.',
+        options: [
+          { title: '정비 점검을 철저히 하고 교체 부품 표준화를 진행한다', note: '회전율은 조금 느려도 재비행 신뢰성을 지킵니다.', effects: { cash: -0.65, valuation: 1.6, trust: 5, morale: 4, division: 6 } },
+          { title: '정비팀을 한 조 더 꾸려 병행 회수 시험을 한다', note: '인건비는 늘지만 발사 간격을 절반으로 줄입니다.', effects: { cash: -0.95, valuation: 2.3, trust: 3, morale: 2, division: 8 } },
+          { title: '검사 항목 일부를 생략하고 다음 발사에 투입한다', note: '속도는 빠르지만 재사용 로켓의 피로 누적 위험이 큽니다.', effects: { cash: 0.4, valuation: 2.2, trust: -9, morale: -5, division: -5 } }
+        ]
+      },
+      {
+        sector: '저궤도 군집위성 (5/25)',
+        division: 'orbital',
+        title: '통신 위성 간 레이저 광링크(ISL) 정렬 정밀도 과제가 생겼습니다',
+        description: '초속 7.5km로 도는 위성끼리 빛으로 데이터를 주고받으려면 추적 정밀도를 높여야 합니다.',
+        options: [
+          { title: '고정밀 광학 짐벌과 AI 궤도 예측 제어를 탑재한다', note: '지상국 없이도 바다 한가운데까지 초고속 통신이 가능해집니다.', effects: { cash: -1.1, valuation: 2.9, trust: 4, morale: 4, division: 9 } },
+          { title: '인접 지상국 중계 비율을 높여 안정적으로 운용한다', note: '초기 비용을 아끼며 연안 서비스부터 시작합니다.', effects: { cash: -0.35, valuation: 1.5, trust: 4, morale: 2, division: 4 } },
+          { title: '전송 속도 저하를 감수하고 기존 전파 링크를 쓴다', note: '비용은 절감되지만 대용량 고객 수요를 맞추기 어렵습니다.', effects: { cash: 0.3, valuation: 0.4, trust: -4, morale: -2, division: -3 } }
+        ]
+      },
+      {
+        sector: '항공·해운 통신 (6/25)',
+        division: 'signal',
+        title: '국제 항공사와 해운사가 기내·선상 초고속 와이파이 계약을 제안했습니다',
+        description: '적도 부근 및 극지방 항로에서도 끊기지 않는 연속 핸드오버가 계약 조건입니다.',
+        options: [
+          { title: '극궤도 위성 6기를 추가 발사해 전 지구 커버리지를 완성한다', note: '큰 발사비가 들지만 항공·해운 장기 독점 계약을 땁니다.', effects: { cash: -1.6, valuation: 3.6, trust: 5, morale: 4, division: 9 } },
+          { title: '주요 태평양·대서양 항로 전용 패키지로 부분 계약한다', note: '현재 위성군으로 수익성 높은 노선부터 공략합니다.', effects: { cash: 0.5, valuation: 2.0, trust: 4, morale: 2, division: 5 } },
+          { title: '커버리지 공백을 숨긴 채 전 노선 계약에 서명한다', note: '위약금 및 계약 해지 위험을 안게 됩니다.', effects: { cash: 0.8, valuation: 2.2, trust: -10, morale: -4, division: -4 } }
+        ]
+      },
+      {
+        sector: '우주 잔해물 (7/25)',
+        division: 'orbital',
+        title: '천문학계와 국제기구가 저궤도 위성 반사광과 우주 쓰레기를 지적했습니다',
+        description: '밤하늘 관측 방해와 수명 종료 위성의 궤도 이탈 대책을 요구받고 있습니다.',
+        options: [
+          { title: '저반사 코팅과 수명 종료 시 자동 대기권 소각 장치를 의무화한다', note: '비용이 들지만 모범적인 우주 환경 기업으로 인정받습니다.', effects: { cash: -0.8, valuation: 1.8, trust: 9, morale: 5, division: 7 } },
+          { title: '고도 조정과 천문대 통과 구간 송신 일시 중지를 도입한다', note: '소프트웨어 대응으로 마찰을 줄입니다.', effects: { cash: -0.25, valuation: 1.2, trust: 5, morale: 3, division: 4 } },
+          { title: '국제 규정이 없다며 기존 설계를 그대로 발사한다', note: '당장 비용은 없지만 규제 제재와 여론 악화 위험이 큽니다.', effects: { cash: 0.3, valuation: 0.7, trust: -9, morale: -3, division: -2 } }
+        ]
+      },
+      {
+        sector: '지구 관측 (8/25)',
+        division: 'orbital',
+        title: '산불·홍수 등 재난 대응용 고해상도 관측 위성 수요가 커졌습니다',
+        description: '공공기관은 구름 낀 날에도 지상을 볼 수 있는 SAR(합성개구레이더) 탑재를 원합니다.',
+        options: [
+          { title: 'SAR 레이더 탑재체 개발에 투자해 전천후 관측망을 연다', note: '기상 영향 없이 24시간 감시 가능한 고부가 데이터를 판매합니다.', effects: { cash: -1.3, valuation: 3.1, trust: 6, morale: 4, division: 9 } },
+          { title: '광학 위성에 AI 구름 보정 분석 소프트웨어를 붙인다', note: '적은 비용으로 기존 위성의 데이터 가치를 높입니다.', effects: { cash: -0.4, valuation: 1.8, trust: 4, morale: 3, division: 5 } },
+          { title: '맑은 날 관측 데이터만 저가로 대량 판매한다', note: '개발비는 아끼지만 긴급 재난 계약에서 밀립니다.', effects: { cash: 0.5, valuation: 0.6, trust: -2, morale: -1, division: -2 } }
+        ]
+      },
+      {
+        sector: '주파수 경매 (9/25)',
+        division: 'signal',
+        title: '차세대 위성-스마트폰 직접 연결(D2D) 주파수 할당 경매가 열립니다',
+        description: '별도 안테나 없이 일반 스마트폰과 위성이 직접 통신할 수 있는 핵심 주파수입니다.',
+        options: [
+          { title: '공격적으로 입찰해 핵심 주파수 대역을 확보한다', note: '막대한 입찰비가 들지만 수천만 잠재 가입자를 얻습니다.', effects: { cash: -1.9, valuation: 4.1, trust: 4, morale: 3, division: 8 } },
+          { title: '기존 이동통신사와 주파수 공동 사용 제휴를 맺는다', note: '입찰 비용 없이 수익 배분 형태로 D2D 시장에 진입합니다.', effects: { cash: -0.4, valuation: 2.3, trust: 5, morale: 3, division: 6 } },
+          { title: '전용 단말기 시장에만 집중하며 경매에 불참한다', note: '현금은 지키지만 대중 통신 시장 주도권을 내줍니다.', effects: { cash: 0.5, valuation: -1.2, trust: -1, morale: -2, division: -3 } }
+        ]
+      },
+      {
+        sector: '페어링 회수 (10/25)',
+        division: 'orbital',
+        title: '로켓 상단부 노즈 콘(페어링) 해상 회수 성공률을 높여야 합니다',
+        description: '개당 수십억 원에 달하는 페어링이 바닷물에 닿기 전에 공중 포획하거나 방수 처리해야 합니다.',
+        options: [
+          { title: '조종 가능한 패러포일과 염수 차단 실링 기술을 개발한다', note: '발사당 원가를 크게 절감해 가격 경쟁력을 압도적으로 높입니다.', effects: { cash: -0.8, valuation: 2.4, trust: 2, morale: 4, division: 8 } },
+          { title: '해상 건져 올리기용 방수 커버만 보강한다', note: '낮은 비용으로 절반 수준의 재사용률을 달성합니다.', effects: { cash: -0.25, valuation: 1.2, trust: 2, morale: 2, division: 4 } },
+          { title: '페어링 회수를 포기하고 1단 로켓 회수에만 집중한다', note: '운용은 단순하지만 발사 단가 절감 폭이 줄어듭니다.', effects: { cash: 0.2, valuation: -0.4, trust: 0, morale: -1, division: -2 } }
+        ]
+      },
+      {
+        sector: '재난 통신 (11/25)',
+        division: 'signal',
+        title: '대규모 태풍·지진 대비 비상 메시 통신 단말기 보급 사업이 공고됐습니다',
+        description: '기지국이 무너진 상황에서도 72시간 버티는 저전력 메시 네트워크 단말기가 필요합니다.',
+        options: [
+          { title: '태양광 충전 일체형 고내구 단말기를 개발해 납품한다', note: '공공 재난망 표준 장비로 채택되어 신뢰도가 급상승합니다.', effects: { cash: -0.7, valuation: 2.1, trust: 8, morale: 4, division: 7 } },
+          { title: '기존 커뮤니티 단말기의 펌웨어만 비상 모드로 개량한다', note: '빠르게 납품해 실적을 올립니다.', effects: { cash: 0.4, valuation: 1.5, trust: 4, morale: 2, division: 4 } },
+          { title: '단가를 낮추기 위해 방수·배터리 용량을 줄여 입찰한다', note: '낙찰은 쉽지만 실제 재난 현장에서 고장 날 위험이 있습니다.', effects: { cash: 0.6, valuation: 1.2, trust: -9, morale: -4, division: -3 } }
+        ]
+      },
+      {
+        sector: '우주 날씨 (12/25)',
+        division: 'orbital',
+        title: '강력한 태양 폭풍(지자기 폭풍) 경보가 발령됐습니다',
+        description: '고에너지 입자로 저궤도 위성 항전 장비 오류와 대기 항력 급증이 우려됩니다.',
+        options: [
+          { title: '위성들을 안전 모드로 전환하고 비상 궤도 상승 연료를 쓴다', note: '연료와 서비스 일시 저하는 감수하되 위성 손실을 막습니다.', effects: { cash: -0.6, valuation: 1.2, trust: 6, morale: 3, division: 6 } },
+          { title: '방사선 차폐가 약한 구형 위성만 우선 대피시킨다', note: '서비스 연속성과 안전 사이에서 균형을 맞춥니다.', effects: { cash: -0.3, valuation: 1.3, trust: 4, morale: 2, division: 4 } },
+          { title: '서비스 중단을 피하려 정상 운용을 강행한다', note: '통신은 유지되지만 위성 몇 기가 궤도 이탈할 수 있습니다.', effects: { cash: 0.2, valuation: -1.8, trust: -6, morale: -4, division: -5 } }
+        ]
+      },
+      {
+        sector: '발사장 확장 (13/25)',
+        division: 'orbital',
+        title: '발사 수요가 밀려 기존 발사대 1곳으로는 일정 소화가 어렵습니다',
+        description: '고객 위성 발사가 6개월 이상 적체되고 있습니다.',
+        options: [
+          { title: '해상 이동식 발사 플랫폼을 추가 건조한다', note: '소음 민원 없이 적도 근처까지 이동해 발사 효율을 높입니다.', effects: { cash: -1.7, valuation: 3.5, trust: 4, morale: 4, division: 9 } },
+          { title: '우방국 우주센터 발사대를 임차해 사용한다', note: '큰 초기 투자 없이 발사 횟수를 즉시 늘립니다.', effects: { cash: -0.6, valuation: 2.0, trust: 3, morale: 2, division: 5 } },
+          { title: '고단가 고객 위주로만 선별 발사하고 물량을 줄인다', note: '당장 마진은 좋지만 고객들이 경쟁 발사체로 이탈합니다.', effects: { cash: 0.7, valuation: -1.1, trust: -5, morale: -2, division: -3 } }
+        ]
+      },
+      {
+        sector: '단말기 수명 (14/25)',
+        division: 'signal',
+        title: '초기 보급한 위성·커뮤니티 단말기의 보안 지원 종료가 다가왔습니다',
+        description: '구형 단말기 이용자에게 보안 패치를 연장할지, 신형 교체 프로그램을 열지 정해야 합니다.',
+        options: [
+          { title: '일정을 투명하게 알리고 핵심 보안 패치를 2년 연장한다', note: '기존 이용자의 높은 충성도와 입소문을 얻습니다.', effects: { cash: -0.5, valuation: 1.2, trust: 8, morale: 3, division: 5 } },
+          { title: '보상 판매(트레이드인)로 신형 단말기 교체를 유도한다', note: '신형 단말기 보급과 부품 회수를 함께 달성합니다.', effects: { cash: -0.2, valuation: 1.8, trust: 5, morale: 3, division: 6 } },
+          { title: '사전 공지 없이 구형 단말기 접속을 차단한다', note: '유지비는 아끼지만 이용자 분노가 폭발합니다.', effects: { cash: 0.4, valuation: 0.5, trust: -10, morale: -3, division: -3 } }
+        ]
+      },
+      {
+        sector: '대형 발사체 (15/25)',
+        division: 'orbital',
+        title: '차세대 초대형 재사용 발사체(화물 50톤급) 개발 기로에 섰습니다',
+        description: '한 번에 위성 60기를 쏘아 올릴 수 있지만 막대한 엔진 클러스터 개발비가 필요합니다.',
+        options: [
+          { title: '메탄 엔진 기반 초대형 발사체 개발을 공식 착수한다', note: '우주 물류의 게임 체인저로 기업 가치가 크게 뜁니다.', effects: { cash: -2.1, valuation: 4.5, trust: 4, morale: 6, division: 10 } },
+          { title: '기존 중형 발사체에 부스터 2기를 묶은 파생형으로 대체한다', note: '개발 리스크를 줄이면서 수송력을 2배로 늘립니다.', effects: { cash: -0.8, valuation: 2.3, trust: 3, morale: 3, division: 6 } },
+          { title: '소형·중형 발사 시장 수성에만 집중한다', note: '재무는 안정적이지만 대형 위성망 구축 속도가 늦어집니다.', effects: { cash: 0.8, valuation: -1.2, trust: 0, morale: -2, division: -3 } }
+        ]
+      },
+      {
+        sector: '엔지니어 사기 (16/25)',
+        division: 'orbital',
+        title: '연이은 야간 발사 대기로 관제·추진팀의 피로가 한계에 달했습니다',
+        description: '기상 악화로 발사가 세 차례 연기되면서 밤샘 근무가 이어졌습니다.',
+        options: [
+          { title: '교대 휴식 주간과 발사 관제 자동화 툴을 도입한다', note: '단기 일정은 늦춰도 핵심 엔지니어 이탈을 막습니다.', effects: { cash: -0.8, valuation: 1.1, trust: 2, morale: 12, division: 6 } },
+          { title: '기상 윈도우 기준을 보수적으로 조정해 헛수고를 줄인다', note: '운영 효율과 팀 컨디션을 함께 지킵니다.', effects: { cash: -0.2, valuation: 0.8, trust: 3, morale: 7, division: 4 } },
+          { title: '보상 없이 다음 주 연속 발사 일정을 강행한다', note: '일정은 당기지만 인적 실수와 퇴사가 늘어납니다.', effects: { cash: 0.4, valuation: 1.5, trust: -4, morale: -12, division: -5 } }
+        ]
+      },
+      {
+        sector: '정밀 농업 (17/25)',
+        division: 'orbital',
+        title: '다국적 곡물·물류 기업이 관측 위성 실시간 분석 구독을 원합니다',
+        description: '단순 위성 사진이 아니라 AI로 작황·선박 정체를 자동 판독한 리포트를 요구합니다.',
+        options: [
+          { title: 'AI·로봇 팀과 손잡고 위성 영상 자동 판독 플랫폼을 연다', note: '하드웨어 발사 수익을 넘어 고마진 데이터 구독 수익을 냅니다.', effects: { cash: -0.7, valuation: 2.9, trust: 5, morale: 4, division: 8 } },
+          { title: '원본 영상 API만 제공하고 분석은 파트너사에 맡긴다', note: '추가 개발 없이 안정적인 도매 수익을 올립니다.', effects: { cash: 0.6, valuation: 1.5, trust: 3, morale: 2, division: 4 } },
+          { title: '맞춤 리포트 제작을 수작업 인력으로 응대한다', note: '계약은 따내지만 인력 부담이 커집니다.', effects: { cash: 0.2, valuation: 0.9, trust: 1, morale: -5, division: 1 } }
+        ]
+      },
+      {
+        sector: '사이버 방어 (18/25)',
+        division: 'signal',
+        title: '지상국과 위성 관제 링크에 정체불명의 전파 방해(재밍)가 포착됐습니다',
+        description: '특정 해역 상공을 지날 때 통신 패킷 손실률이 일시적으로 치솟습니다.',
+        options: [
+          { title: '군용급 주파수 도약·빔포밍 항재밍 소프트웨어를 배포한다', note: '보안성과 생존성을 증명해 공공·국방 계약 문이 열립니다.', effects: { cash: -0.9, valuation: 2.8, trust: 8, morale: 4, division: 8 } },
+          { title: '해당 구역 통과 시 인접 위성으로 우회 라우팅한다', note: '큰 비용 없이 서비스 끊김을 완화합니다.', effects: { cash: -0.3, valuation: 1.4, trust: 4, morale: 2, division: 5 } },
+          { title: '일시적 기상 현상이라 알리고 별도 대응을 하지 않는다', note: '재밍이 심화되면 대규모 통신 장애로 번질 수 있습니다.', effects: { cash: 0.1, valuation: -0.8, trust: -9, morale: -3, division: -3 } }
+        ]
+      },
+      {
+        sector: '궤도 물류 (19/25)',
+        division: 'orbital',
+        title: '소형 위성들을 원하는 궤도로 배달하는 궤도 견인선(Space Tug) 제안이 왔습니다',
+        description: '다중 탑재 발사 시 각 고객이 원하는 정확한 고도로 위성을 옮겨주는 서비스입니다.',
+        options: [
+          { title: '전기추진 기반 재사용 궤도 견인선을 개발한다', note: '발사체 활용도를 극대화해 고객당 수익을 끌어올립니다.', effects: { cash: -1.1, valuation: 2.8, trust: 4, morale: 4, division: 8 } },
+          { title: '기존 상단 킥스테이지의 연료 탱크만 확장해 대응한다', note: '검증된 부품으로 빠르게 서비스를 제공합니다.', effects: { cash: -0.4, valuation: 1.6, trust: 3, morale: 2, division: 5 } },
+          { title: '단일 궤도 투입 조건만 유지한다', note: '운용은 편하지만 소형 위성 고객 확보에 불리합니다.', effects: { cash: 0.3, valuation: -0.5, trust: -1, morale: 0, division: -2 } }
+        ]
+      },
+      {
+        sector: '저가 단말기 (20/25)',
+        division: 'signal',
+        title: '위성 인터넷 월 요금은 인기지만, 초기 안테나 단말기 가격이 진입 장벽입니다',
+        description: '안테나 제조 원가가 높아 개발도상국과 일반 가정 보급 속도가 더딥니다.',
+        options: [
+          { title: '대량 자동화 생산라인으로 단말기 가격을 반값으로 낮춘다', note: '초기 설비 투자 후 가입자 수가 폭발적으로 늘어납니다.', effects: { cash: -1.5, valuation: 3.7, trust: 6, morale: 3, division: 7 } },
+          { title: '24개월 약정 렌탈 프로그램으로 초기 부담을 분산한다', note: '당장 설비 투자 없이 가입 장벽을 낮춥니다.', effects: { cash: -0.4, valuation: 2.2, trust: 5, morale: 2, division: 5 } },
+          { title: '고가 B2B·선박 고객 위주로만 판매한다', note: '대당 마진은 높지만 대중 통신망 목표에서 멀어집니다.', effects: { cash: 0.7, valuation: 0.6, trust: -2, morale: 0, division: 1 } }
+        ]
+      },
+      {
+        sector: '친환경 연료 (21/25)',
+        division: 'orbital',
+        title: '발사장의 배출가스와 소음에 대한 지역 환경 평가가 강화됐습니다',
+        description: '탄소 중립 액화 바이오메탄 연료와 수막 소음 저감 시설 설치가 쟁점입니다.',
+        options: [
+          { title: '바이오메탄 연료 전환과 차세대 소음 저감 패드를 구축한다', note: '발사 허가 횟수 상한이 풀리고 ESG 평점이 올라갑니다.', effects: { cash: -1.1, valuation: 2.3, trust: 7, morale: 4, division: 7 } },
+          { title: '야간 발사를 줄이고 주간 윈도우 위주로 일정을 짠다', note: '지역 갈등을 줄이면서 비용을 최소화합니다.', effects: { cash: -0.3, valuation: 1.0, trust: 4, morale: 2, division: 3 } },
+          { title: '법적 기준치 이내라며 기존 발사 횟수를 강행한다', note: '지역 민원과 행정 소송으로 발사가 묶일 수 있습니다.', effects: { cash: 0.2, valuation: -0.9, trust: -8, morale: -3, division: -3 } }
+        ]
+      },
+      {
+        sector: '달 궤도 임무 (22/25)',
+        division: 'orbital',
+        title: '국가 우주청이 달 남극 자원 탐사선 발사·중계 통신 입찰을 열었습니다',
+        description: '성공하면 역사적 이정표가 되지만 심우주 통신과 고에너지 궤도 진입이 까다롭습니다.',
+        options: [
+          { title: '달 궤도 중계 위성과 발사체 패키지로 도전한다', note: '대형 국가 프로젝트 수주로 기술 신뢰도와 가치가 폭등합니다.', effects: { cash: -1.4, valuation: 4.1, trust: 8, morale: 7, division: 10 } },
+          { title: '발사 수송 분야만 컨소시엄으로 참여한다', note: '위험을 분산하면서 의미 있는 실적을 남깁니다.', effects: { cash: 0.4, valuation: 2.2, trust: 5, morale: 3, division: 6 } },
+          { title: '지구 저궤도 상업 수익에 집중하기 위해 불참한다', note: '현금은 아끼지만 상징적 도약 기회를 넘깁니다.', effects: { cash: 0.6, valuation: -0.6, trust: -1, morale: -2, division: 0 } }
+        ]
+      },
+      {
+        sector: '서비스 장애 (23/25)',
+        division: 'signal',
+        title: '지상국 소프트웨어 배포 오류로 4시간 동안 글로벌 통신이 끊겼습니다',
+        description: '자동 펌웨어 업데이트가 일부 지상 게이트웨이를 동시에 재부팅시키는 사고가 발생했습니다.',
+        options: [
+          { title: '원인 리포트 전면 공개, 요금 보상, 3단계 롤아웃을 도입한다', note: '비용이 들지만 위기 대응이 훌륭한 기업으로 신뢰를 회복합니다.', effects: { cash: -1.0, valuation: 1.3, trust: 9, morale: 4, division: 6 } },
+          { title: '복구 즉시 장애 구간 가입자에게만 크레딧을 지급한다', note: '합리적 보상으로 이탈을 막습니다.', effects: { cash: -0.4, valuation: 1.0, trust: 4, morale: 2, division: 4 } },
+          { title: '일시적 점검이었다고 축소 공지한다', note: '보상비는 아끼지만 공공·기업 고객이 대거 해지합니다.', effects: { cash: 0.2, valuation: -1.4, trust: -12, morale: -5, division: -4 } }
+        ]
+      },
+      {
+        sector: '우주 제조 (24/25)',
+        division: 'orbital',
+        title: '무중력 상태에서 초고순도 광섬유·신약 결정을 제조하는 궤도 공장 시험 의뢰가 왔습니다',
+        description: '회수 가능한 소형 궤도 캡슐을 발사해 2주 뒤 지상으로 안전하게 내려보내야 합니다.',
+        options: [
+          { title: '재진입 방열 캡슐 개발에 투자해 우주 제조 시장을 연다', note: '새로운 고부가 산업을 선점해 회사 가치를 끌어올립니다.', effects: { cash: -1.4, valuation: 3.6, trust: 5, morale: 5, division: 9 } },
+          { title: '무중력 실험 플랫폼 임대 서비스로 가볍게 참여한다', note: '안정적 연구 수익을 올리며 데이터를 확보합니다.', effects: { cash: 0.6, valuation: 2.0, trust: 3, morale: 3, division: 5 } },
+          { title: '발사·통신 본업 외 신사업은 보류한다', note: '집중력은 유지되지만 새 성장 동력을 놓칩니다.', effects: { cash: 0.3, valuation: -0.3, trust: 0, morale: 0, division: 1 } }
+        ]
+      },
+      {
+        sector: '결산 전략 (25/25)',
+        division: 'orbital',
+        title: '25분기 결산: 우주 항공·위성 통신 제국의 최종 노선을 정하세요',
+        description: '25분기 마지막 분기입니다. 기업 가치 극대화, 현금 이익 확정, 신뢰 완성 중 최종 결정을 내립니다.',
+        options: [
+          { title: '전 지구 위성망과 차세대 우주 수송망 통합을 선언한다', note: '장기 기업 가치와 기술 역량을 정점으로 끌어올립니다.', effects: { cash: -1.0, valuation: 4.8, trust: 5, morale: 5, division: 9 } },
+          { title: '고정 통신 구독 매출을 정산해 재무 이익을 극대화한다', note: '현금 잔고와 이익 점수를 크게 끌어올립니다.', effects: { cash: 2.6, valuation: 2.0, trust: 4, morale: 3, division: 4 } },
+          { title: '공공 재난망 무료 개방과 팀원 특별 포상을 시행한다', note: '고객 신뢰와 팀 사기를 최고조로 채우며 완주합니다.', effects: { cash: -0.8, valuation: 1.8, trust: 10, morale: 10, division: 5 } }
+        ]
+      }
+    ]
+  };
+  const eventDeck = themedEventDecks.mobility_energy;
+
+  const milestones = [
+    { name: '현금 흐름 안정', detail: '가용 현금 ₩20조를 확보한다.', isComplete: function (state) { return state.cash >= 20; } },
+    { name: '팀이 힘을 낼 수 있는 회사', detail: '팀 사기 80점을 넘긴다.', isComplete: function (state) { return state.morale >= 80; } },
+    { name: '고객이 믿고 찾는 회사', detail: '고객 신뢰 80점을 넘긴다.', isComplete: function (state) { return state.trust >= 80; } },
+    { name: '고르게 성장한 사업', detail: '세 팀의 역량을 70점 이상으로 키운다.', isComplete: function (state) { return Object.values(state.divisions).filter(function (value) { return value >= 70; }).length >= 3; } }
+  ];
+
+  const elements = {
+    companyNameLabel: document.getElementById('companyNameLabel'),
+    businessThemeLabel: document.getElementById('businessThemeLabel'),
+    ceoNameLabel: document.getElementById('ceoNameLabel'),
+    companyNameInput: document.getElementById('companyNameInput'),
+    ceoNameInput: document.getElementById('ceoNameInput'),
+    tickerInput: document.getElementById('tickerInput'),
+    issuerName: document.getElementById('issuerName'),
+    issuerTicker: document.getElementById('issuerTicker'),
+    issuerPrice: document.getElementById('issuerPrice'),
+    issuerChange: document.getElementById('issuerChange'),
+    issuerValuation: document.getElementById('issuerValuation'),
+    marketStatus: document.getElementById('marketStatus'),
+    quarterLabel: document.getElementById('quarterLabel'),
+    quarterProgressBadge: document.getElementById('quarterProgressBadge'),
+    decisionQuarter: document.getElementById('decisionQuarter'),
+    operatingFlow: document.getElementById('operatingFlow'),
+    cashBlock: document.getElementById('cashBlock'),
+    cashValue: document.getElementById('cashValue'),
+    valuationValue: document.getElementById('valuationValue'),
+    trustValue: document.getElementById('trustValue'),
+    moraleValue: document.getElementById('moraleValue'),
+    trustBar: document.getElementById('trustBar'),
+    moraleBar: document.getElementById('moraleBar'),
+    trustTrack: document.getElementById('trustBar').parentElement,
+    moraleTrack: document.getElementById('moraleBar').parentElement,
+    healthSignal: document.getElementById('healthSignal'),
+    valuationPath: document.getElementById('valuationPath'),
+    valuationPoint: document.getElementById('valuationPoint'),
+    chartCaption: document.getElementById('chartCaption'),
+    sectorLabel: document.getElementById('sectorLabel'),
+    decisionTitle: document.getElementById('decisionTitle'),
+    decisionDescription: document.getElementById('decisionDescription'),
+    decisionOptions: document.getElementById('decisionOptions'),
+    decisionResult: document.getElementById('decisionResult'),
+    storyThreadStatus: document.getElementById('storyThreadStatus'),
+    storyThreadLog: document.getElementById('storyThreadLog'),
+    gameOverPanel: document.getElementById('gameOverPanel'),
+    gameOverTitle: document.getElementById('gameOverTitle'),
+    gameOverReason: document.getElementById('gameOverReason'),
+    evalTotalScore: document.getElementById('evalTotalScore'),
+    evalGradeBadge: document.getElementById('evalGradeBadge'),
+    evalBreakdown: document.getElementById('evalBreakdown'),
+    rankingSubmitBox: document.getElementById('rankingSubmitBox'),
+    rankingNameMode: document.getElementById('rankingNameMode'),
+    rankingPreviewName: document.getElementById('rankingPreviewName'),
+    submitRankingButton: document.getElementById('submitRankingButton'),
+    skipRankingButton: document.getElementById('skipRankingButton'),
+    openRankingFromEndButton: document.getElementById('openRankingFromEndButton'),
+    rankingSubmitMsg: document.getElementById('rankingSubmitMsg'),
+    restartGameButton: document.getElementById('restartGameButton'),
+    themeModal: document.getElementById('themeModal'),
+    themeModalCloseBtn: document.getElementById('themeModalCloseBtn'),
+    themeGrid: document.getElementById('themeGrid'),
+    startCompanyNameInput: document.getElementById('startCompanyNameInput'),
+    startCeoNameInput: document.getElementById('startCeoNameInput'),
+    startTickerInput: document.getElementById('startTickerInput'),
+    confirmThemeBtn: document.getElementById('confirmThemeBtn'),
+    rankingModal: document.getElementById('rankingModal'),
+    rankingCloseBtn: document.getElementById('rankingCloseBtn'),
+    rankingTabs: document.getElementById('rankingTabs'),
+    clearRankingBtn: document.getElementById('clearRankingBtn'),
+    rankingTable: document.getElementById('rankingTable'),
+    rankingTableBody: document.getElementById('rankingTableBody'),
+    rankingEmpty: document.getElementById('rankingEmpty'),
+    rankingButton: document.getElementById('rankingButton'),
+    divisionList: document.getElementById('divisionList'),
+    decisionLog: document.getElementById('decisionLog'),
+    logCount: document.getElementById('logCount'),
+    milestoneList: document.getElementById('milestoneList'),
+    milestoneCount: document.getElementById('milestoneCount'),
+    productForm: document.getElementById('productForm'),
+    productNameInput: document.getElementById('productNameInput'),
+    productTypeInput: document.getElementById('productTypeInput'),
+    productFocusInput: document.getElementById('productFocusInput'),
+    productAudience: document.getElementById('productAudience'),
+    productTechnology: document.getElementById('productTechnology'),
+    productDevelopmentPlan: document.getElementById('productDevelopmentPlan'),
+    productBottleneck: document.getElementById('productBottleneck'),
+    productPromise: document.getElementById('productPromise'),
+    productTradeoff: document.getElementById('productTradeoff'),
+    productMarketScore: document.getElementById('productMarketScore'),
+    productMarketFeedback: document.getElementById('productMarketFeedback'),
+    productFocusSummary: document.getElementById('productFocusSummary'),
+    productEstimate: document.getElementById('productEstimate'),
+    productStatus: document.getElementById('productStatus'),
+    productList: document.getElementById('productList'),
+    productCount: document.getElementById('productCount'),
+    saveStatus: document.getElementById('saveStatus')
+  };
+
+  function makeInitialState(themeId, profile) {
+    const theme = BUSINESS_THEMES[themeId] || BUSINESS_THEMES.mobility_energy;
+    const companyName = profile && profile.companyName ? profile.companyName : 'NOVA SYSTEMS';
+    const ceoName = profile && profile.ceoName ? profile.ceoName : '이도현';
+    const ticker = profile && profile.ticker ? profile.ticker : 'NOVA';
+
+    return {
+      version: GAME_VERSION,
+      businessTheme: theme.id,
+      themeChosen: Boolean(themeId),
+      isGameOver: false,
+      isCompleted: false,
+      failureReason: '',
+      companyName: companyName,
+      ceoName: ceoName,
+      ticker: ticker,
+      turn: 0,
+      cash: theme.startCash,
+      startCash: theme.startCash,
+      valuation: theme.startValuation,
+      startValuation: theme.startValuation,
+      trust: theme.trust,
+      morale: theme.morale,
+      issuerChange: 0,
+      divisions: Object.assign({}, theme.divisions),
+      history: [theme.startValuation],
+      log: [],
+      lastResult: '',
+      products: [],
+      pendingStories: [],
+      storyNotes: [],
+      productSerial: 0,
+      rankingChoiceDone: false,
+      rankingSubmittedId: null,
+      investmentCash: 5000000000,
+      stockPrices: marketSecurities.reduce(function (prices, security) {
+        prices[security.ticker] = security.initialPrice;
+        return prices;
+      }, {}),
+      stockChanges: marketSecurities.reduce(function (changes, security) {
+        changes[security.ticker] = 0;
+        return changes;
+      }, {}),
+      holdings: marketSecurities.reduce(function (positions, security) {
+        positions[security.ticker] = 0;
+        return positions;
+      }, {}),
+      costBasis: marketSecurities.reduce(function (basis, security) {
+        basis[security.ticker] = 0;
+        return basis;
+      }, {}),
+      realizedPnl: 0,
+      marketSeed: 381729
+    };
+  }
+
+  function renderProductEstimate() {
+    const productType = productTypes[elements.productTypeInput.value];
+    const productFocus = productFocuses[elements.productFocusInput.value];
+    if (!productType || !productFocus) return;
+    const cost = productDevelopmentCost(productType, productFocus);
+    const resultingCash = roundToTenth(state.cash + operatingFlow() - cost);
+    elements.productEstimate.textContent = '예상 개발비 ' + formatMoney(cost) +
+      ' · 분기 운영 현금흐름 반영 후 가용 현금 ' + formatMoney(resultingCash);
+  }
+
+  function productMarketSignal(productType, productFocus, companyState) {
+    const divisionStrength = companyState.divisions[productType.division];
+    const score = clampScore(Math.round(
+      20 + divisionStrength * 0.42 + companyState.trust * 0.3 +
+      productFocus.trust * 0.8 + productFocus.division * 0.4
+    ));
+    if (score >= 78) {
+      return { score: score, label: '강한 초기 반응', feedback: '시범 주문과 추가 문의가 계획을 웃돌아 생산량을 점검하고 있어요.' };
+    }
+    if (score >= 60) {
+      return { score: score, label: '관심은 있으나 조건 검토', feedback: '고객 관심은 보이지만 가격과 설치 조건을 더 확인하고 있어요.' };
+    }
+    return { score: score, label: '초기 검증 필요', feedback: '첫 반응이 약해 기능 우선순위와 출시 범위를 다시 살펴봐야 해요.' };
+  }
+
+  function renderProductBrief() {
+    const productType = productTypes[elements.productTypeInput.value];
+    const productFocus = productFocuses[elements.productFocusInput.value];
+    if (!productType || !productFocus) return;
+    const marketSignal = productMarketSignal(productType, productFocus, state);
+    elements.productAudience.textContent = productType.audience;
+    elements.productTechnology.textContent = productType.technology;
+    elements.productDevelopmentPlan.textContent = productType.developmentPlan;
+    elements.productBottleneck.textContent = productType.bottleneck;
+    elements.productPromise.textContent = productFocus.promise;
+    elements.productTradeoff.textContent = productFocus.tradeoff;
+    elements.productMarketScore.textContent = marketSignal.score + ' / 100 · ' + marketSignal.label;
+    elements.productMarketFeedback.textContent = marketSignal.feedback;
+    elements.productFocusSummary.textContent = productFocus.name + ' · ' + productFocus.spec;
+  }
+
+  function renderProducts() {
+    elements.productList.replaceChildren();
+    elements.productCount.textContent = state.products.length + '개 모델';
+
+    if (state.products.length === 0) {
+      appendText(elements.productList, 'li', 'empty-products', '아직 만든 제품이 없습니다.');
+      return;
+    }
+
+    state.products.slice().reverse().forEach(function (product) {
+      const productType = productTypes[product.type];
+      const productFocus = productFocuses[product.focus];
+      const item = document.createElement('li');
+      item.className = 'product-row';
+      appendText(item, 'span', 'product-quarter', product.quarter);
+      const details = document.createElement('span');
+      details.className = 'product-details';
+      appendText(details, 'strong', '', product.name);
+      appendText(details, 'span', '', productType.name + ' · ' + productFocus.name);
+      if (product.stage) appendText(details, 'span', 'product-stage', '현재 단계 · ' + product.stage);
+      appendText(details, 'small', '', '주요 고객 · ' + (product.audience || productType.audience));
+      appendText(details, 'small', '', '핵심 기술 · ' + (product.technology || productType.technology));
+      appendText(details, 'small', '', '개발 순서 · ' + (product.developmentPlan || productType.developmentPlan));
+      appendText(details, 'small', '', '주요 병목 · ' + (product.bottleneck || productType.bottleneck));
+      appendText(details, 'small', '', product.spec + ' · ' + (product.focusTradeoff || productFocus.tradeoff));
+      if (Number.isFinite(product.marketFit)) {
+        appendText(details, 'span', 'product-reaction',
+          '가상 출시 반응 ' + product.marketFit + ' / 100 · ' + product.marketFeedback);
+      }
+      item.appendChild(details);
+      appendText(item, 'strong', 'product-cost', '개발 ' + formatMoney(product.cost));
+      elements.productList.appendChild(item);
+    });
+  }
+
+  function isValidState(value) {
+    return Boolean(
+      value &&
+      value.version >= GAME_VERSION - 3 && value.version <= GAME_VERSION &&
+      typeof value.companyName === 'string' && value.companyName.trim().length > 0 && value.companyName.length <= 36 &&
+      typeof value.ceoName === 'string' && value.ceoName.trim().length > 0 && value.ceoName.length <= 24 &&
+      typeof value.ticker === 'string' && /^[A-Z0-9]{2,5}$/.test(value.ticker) &&
+      Number.isInteger(value.turn) && value.turn >= 0 &&
+      Number.isFinite(value.cash) &&
+      Number.isFinite(value.valuation) && value.valuation >= 0 &&
+      Number.isFinite(value.trust) && value.trust >= 0 && value.trust <= 100 &&
+      Number.isFinite(value.morale) && value.morale >= 0 && value.morale <= 100 &&
+      (value.issuerChange === undefined || Number.isFinite(value.issuerChange)) &&
+      value.divisions && DIVISION_KEYS.every(function (key) {
+        return Number.isFinite(value.divisions[key]) && value.divisions[key] >= 0 && value.divisions[key] <= 100;
+      }) &&
+      Array.isArray(value.history) && value.history.length > 0 && value.history.length <= 36 &&
+      value.history.every(Number.isFinite) &&
+      Array.isArray(value.log) && value.log.length <= 8 &&
+      value.log.every(function (entry) {
+        return entry && typeof entry.quarter === 'string' && typeof entry.event === 'string' &&
+          typeof entry.choice === 'string' && typeof entry.result === 'string';
+      }) &&
+      typeof value.lastResult === 'string' &&
+      (value.isGameOver === undefined || typeof value.isGameOver === 'boolean') &&
+      (value.failureReason === undefined || typeof value.failureReason === 'string') &&
+      Number.isFinite(value.investmentCash) && value.investmentCash >= 0 &&
+      value.stockPrices && marketSecurities.every(function (security) {
+        return Number.isFinite(value.stockPrices[security.ticker]) && value.stockPrices[security.ticker] > 0;
+      }) &&
+      value.stockChanges && marketSecurities.every(function (security) {
+        return Number.isFinite(value.stockChanges[security.ticker]);
+      }) &&
+      value.holdings && marketSecurities.every(function (security) {
+        return Number.isSafeInteger(value.holdings[security.ticker]) && value.holdings[security.ticker] >= 0;
+      }) &&
+      value.costBasis && marketSecurities.every(function (security) {
+        return Number.isFinite(value.costBasis[security.ticker]) && value.costBasis[security.ticker] >= 0;
+      }) &&
+      Number.isFinite(value.realizedPnl) &&
+      Number.isInteger(value.marketSeed) && value.marketSeed >= 0 && value.marketSeed <= 4294967295 &&
+      (value.products === undefined || (
+        Array.isArray(value.products) && value.products.length <= 100 &&
+        value.products.every(function (product) {
+          return product && typeof product.name === 'string' && product.name.length > 0 && product.name.length <= 32 &&
+            Object.prototype.hasOwnProperty.call(productTypes, product.type) &&
+            Object.prototype.hasOwnProperty.call(productFocuses, product.focus) &&
+            typeof product.quarter === 'string' && typeof product.spec === 'string' &&
+            Number.isFinite(product.cost) && Number.isFinite(product.valuation) &&
+            (product.marketFit === undefined || (Number.isFinite(product.marketFit) && product.marketFit >= 0 && product.marketFit <= 100)) &&
+            (product.marketFeedback === undefined || typeof product.marketFeedback === 'string') &&
+            (product.audience === undefined || typeof product.audience === 'string') &&
+            (product.technology === undefined || typeof product.technology === 'string') &&
+            (product.developmentPlan === undefined || typeof product.developmentPlan === 'string') &&
+            (product.bottleneck === undefined || typeof product.bottleneck === 'string') &&
+            (product.focusTradeoff === undefined || typeof product.focusTradeoff === 'string');
+        })
+      )) &&
+      (value.pendingStories === undefined || (
+        Array.isArray(value.pendingStories) && value.pendingStories.length <= 100 &&
+        value.pendingStories.every(function (story) {
+          return story && Number.isInteger(story.productIndex) && story.productIndex >= 0 &&
+            Array.isArray(value.products) && story.productIndex < value.products.length &&
+            Number.isInteger(story.dueTurn) && story.dueTurn >= 0 &&
+            (story.phase === 'pilot' || story.phase === 'followup') &&
+            (story.followup === undefined || ['supply', 'quality', 'trust', 'redesign', 'margin', 'cancel'].indexOf(story.followup) !== -1);
+        })
+      )) &&
+      (value.storyNotes === undefined || (
+        Array.isArray(value.storyNotes) && value.storyNotes.length <= 6 &&
+        value.storyNotes.every(function (note) {
+          return note && typeof note.quarter === 'string' && typeof note.title === 'string' &&
+            typeof note.detail === 'string' && typeof note.productName === 'string';
+        })
+      )) &&
+      (value.productSerial === undefined || (Number.isInteger(value.productSerial) && value.productSerial >= 0))
+    );
+  }
+
+  function isValidLegacyState(value) {
+    return Boolean(
+      value &&
+      value.version === 1 &&
+      Number.isInteger(value.turn) && value.turn >= 0 &&
+      Number.isFinite(value.cash) &&
+      Number.isFinite(value.valuation) && value.valuation >= 1 &&
+      Number.isFinite(value.trust) && value.trust >= 0 && value.trust <= 100 &&
+      Number.isFinite(value.morale) && value.morale >= 0 && value.morale <= 100 &&
+      value.divisions && DIVISION_KEYS.every(function (key) {
+        return Number.isFinite(value.divisions[key]) && value.divisions[key] >= 0 && value.divisions[key] <= 100;
+      }) &&
+      Array.isArray(value.history) && value.history.length > 0 &&
+      value.history.length <= 36 && value.history.every(Number.isFinite) &&
+      Array.isArray(value.log) && value.log.length <= 8 &&
+      value.log.every(function (entry) {
+        return entry && typeof entry.quarter === 'string' && typeof entry.event === 'string' &&
+          typeof entry.choice === 'string' && typeof entry.result === 'string';
+      }) &&
+      typeof value.lastResult === 'string'
+    );
+  }
+
+  function readSavedState() {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (!saved) return makeInitialState();
+
+      const parsed = JSON.parse(saved);
+      if (isValidLegacyState(parsed)) {
+        return Object.assign(makeInitialState(), {
+          turn: parsed.turn,
+          cash: parsed.turn === 0 && parsed.cash === 18.4 ? 12.0 : parsed.cash,
+          valuation: parsed.valuation,
+          trust: parsed.trust,
+          morale: parsed.morale,
+          divisions: parsed.divisions,
+          history: parsed.history,
+          log: parsed.log,
+          lastResult: parsed.lastResult
+        });
+      }
+      if (!isValidState(parsed)) {
+        elements.saveStatus.textContent = '저장 자료가 올바르지 않아 새 회사를 시작했습니다. 첫 선택 후 새 기록으로 저장됩니다.';
+        return makeInitialState();
+      }
+
+      if (parsed.version < GAME_VERSION && parsed.turn === 0 && parsed.cash === 18.4) {
+        parsed.cash = 12.0;
+      }
+      if (parsed.isGameOver === undefined) parsed.isGameOver = false;
+      if (parsed.isCompleted === undefined) parsed.isCompleted = parsed.turn >= MAX_QUARTERS;
+      if (parsed.failureReason === undefined) parsed.failureReason = '';
+      if (parsed.businessTheme === undefined || !BUSINESS_THEMES[parsed.businessTheme]) parsed.businessTheme = 'mobility_energy';
+      if (parsed.themeChosen === undefined) parsed.themeChosen = false;
+      if (parsed.startCash === undefined) parsed.startCash = BUSINESS_THEMES[parsed.businessTheme].startCash;
+      if (parsed.startValuation === undefined) parsed.startValuation = BUSINESS_THEMES[parsed.businessTheme].startValuation;
+      if (parsed.rankingChoiceDone === undefined) parsed.rankingChoiceDone = false;
+      if (parsed.rankingSubmittedId === undefined) parsed.rankingSubmittedId = null;
+      // 기존 버전에서 현금 부족으로 게임 오버 처리됐던 세이브는 적자 지속 규칙에 맞게 복구
+      if (parsed.isGameOver && parsed.failureReason && parsed.failureReason.indexOf('운영 자금이 바닥나') !== -1 && parsed.turn < MAX_QUARTERS) {
+        parsed.isGameOver = false;
+        parsed.failureReason = '';
+      }
+      if (parsed.issuerChange === undefined) parsed.issuerChange = 0;
+      if (parsed.products === undefined) parsed.products = [];
+      if (parsed.pendingStories === undefined) parsed.pendingStories = [];
+      if (parsed.storyNotes === undefined) parsed.storyNotes = [];
+      if (parsed.productSerial === undefined) parsed.productSerial = 0;
+      parsed.version = GAME_VERSION;
+      return parsed;
+    } catch (error) {
+      console.error('회사 게임 저장 자료를 불러오지 못했습니다.', error);
+      elements.saveStatus.textContent = '저장 자료를 읽을 수 없습니다. 브라우저 저장 공간을 확인해 주세요.';
+      return makeInitialState();
+    }
+  }
+
+  let state = readSavedState();
+  if (updateGameOverState()) saveState();
+
+  function roundToTenth(value) {
+    return Math.round((value + Number.EPSILON) * 10) / 10;
+  }
+
+  function clampScore(value) {
+    return Math.max(0, Math.min(100, Math.round(value)));
+  }
+
+  function formatMoney(value) {
+    const sign = value < 0 ? '−' : '';
+    return sign + '₩' + Math.abs(value).toFixed(1) + '조';
+  }
+
+  function formatWon(value) {
+    const sign = value < 0 ? '−' : '';
+    const amount = Math.abs(value);
+    if (amount >= 1000000000000) return sign + '₩' + (amount / 1000000000000).toFixed(1) + '조';
+    if (amount >= 100000000) return sign + '₩' + (amount / 100000000).toFixed(1) + '억';
+    return sign + '₩' + Math.round(amount).toLocaleString('ko-KR');
+  }
+
+  function formatSignedMoney(value) {
+    return (value > 0 ? '+' : '') + formatMoney(value);
+  }
+
+  function formatSignedScore(value) {
+    return (value > 0 ? '+' : '') + value + '점';
+  }
+
+  function formatQuarter(turn) {
+    const year = 2027 + Math.floor(turn / 4);
+    const quarter = turn % 4 + 1;
+    return year + '년 ' + quarter + '분기';
+  }
+
+  function formatShortQuarter(turn) {
+    const year = 2027 + Math.floor(turn / 4);
+    const quarter = turn % 4 + 1;
+    return year + ' · Q' + quarter;
+  }
+
+  function averageDivisionStrength() {
+    const total = DIVISION_KEYS.reduce(function (sum, key) {
+      return sum + state.divisions[key];
+    }, 0);
+    return total / DIVISION_KEYS.length;
+  }
+
+  function operatingFlow() {
+    const revenue = 0.1 + averageDivisionStrength() / 100 * 0.5;
+    const lowTrustPenalty = state.trust < 45 ? 0.2 : 0;
+    const lowMoralePenalty = state.morale < 45 ? 0.2 : 0;
+    const debtPenalty = state.cash < 0 ? 0.8 : 0;
+    return roundToTenth(revenue - 0.2 - lowTrustPenalty - lowMoralePenalty - debtPenalty);
+  }
+
+  function quarterlyValuationGrowth() {
+    const strengthGrowth = (averageDivisionStrength() - 50) * 0.012;
+    const trustGrowth = state.trust < 45 ? -0.45 : state.trust >= 75 ? 0.1 : 0;
+    const moraleGrowth = state.morale < 45 ? -0.25 : state.morale >= 80 ? 0.05 : 0;
+    return 0.15 + strengthGrowth + trustGrowth + moraleGrowth;
+  }
+
+  function productDevelopmentCost(productType, productFocus) {
+    const baseCost = productType.cost + productFocus.costModifier + Math.min(state.productSerial, 5) * 0.05;
+    return roundToTenth(baseCost * DEVELOPMENT_COST_MULTIPLIER);
+  }
+
+  function strongerOutcome(value) {
+    if (value > 0) return value * POSITIVE_OUTCOME_MULTIPLIER;
+    if (value < 0) return value * NEGATIVE_OUTCOME_MULTIPLIER;
+    return 0;
+  }
+
+  function strongerScoreOutcome(value) {
+    const outcome = strongerOutcome(value);
+    return Math.sign(outcome) * Math.round(Math.abs(outcome));
+  }
+
+  function readFailureReason() {
+    if (state.turn >= MAX_QUARTERS) {
+      return '25분기 동안의 회사 운영을 모두 마쳤습니다. 종합 경영 평가를 확인하고 랭킹보드 등록 여부를 선택하세요.';
+    }
+    if (state.valuation <= 0) return '회사 가치가 0이 되어 더는 사업을 이어갈 수 없습니다.';
+    if (state.trust <= 0) return '고객 신뢰가 바닥나 회사가 문을 닫았습니다.';
+    if (state.morale <= 0) return '팀이 무너져 회사를 더 운영할 수 없습니다.';
+    const failedDivision = DIVISION_KEYS.find(function (key) { return state.divisions[key] <= 0; });
+    if (failedDivision) return divisionNames[failedDivision] + ' 팀 역량이 0이 되어 사업을 접었습니다.';
+    return '';
+  }
+
+  function updateGameOverState() {
+    if (state.isGameOver) return true;
+    const reason = readFailureReason();
+    if (!reason) return false;
+    state.isGameOver = true;
+    state.isCompleted = state.turn >= MAX_QUARTERS;
+    state.failureReason = reason;
+    return true;
+  }
+
+  function syncProductOptionsOrder() {
+    const theme = BUSINESS_THEMES[state.businessTheme] || BUSINESS_THEMES.mobility_energy;
+    const focusDivs = theme.focusDivisions || [theme.focusDivision];
+    const currentVal = elements.productTypeInput.value;
+    const keys = Object.keys(productTypes);
+
+    keys.sort(function (a, b) {
+      const aFocus = focusDivs.indexOf(productTypes[a].division) !== -1 ? 0 : 1;
+      const bFocus = focusDivs.indexOf(productTypes[b].division) !== -1 ? 0 : 1;
+      return aFocus - bFocus;
+    });
+
+    elements.productTypeInput.replaceChildren();
+    keys.forEach(function (key) {
+      const pt = productTypes[key];
+      const opt = document.createElement('option');
+      opt.value = key;
+      const isFocus = focusDivs.indexOf(pt.division) !== -1;
+      opt.textContent = (isFocus ? '[주력] ' : '') + pt.name + ' (' + divisionNames[pt.division] + ')';
+      elements.productTypeInput.appendChild(opt);
+    });
+
+    if (currentVal && productTypes[currentVal]) {
+      elements.productTypeInput.value = currentVal;
+    } else {
+      elements.productTypeInput.value = theme.defaultProduct;
+    }
+  }
+
+  function currentEvent() {
+    const pendingStory = state.pendingStories
+      .filter(function (story) { return story.dueTurn <= state.turn; })
+      .sort(function (left, right) { return left.dueTurn - right.dueTurn; })[0];
+    if (pendingStory) return createProductStoryEvent(pendingStory);
+    const theme = BUSINESS_THEMES[state.businessTheme] || BUSINESS_THEMES.mobility_energy;
+    const focusDivs = theme.focusDivisions || [theme.focusDivision];
+    const focusEvents = eventDeck.filter(function (ev) { return focusDivs.indexOf(ev.division) !== -1; });
+    // 홀수 턴 또는 첫 턴은 주력 사업 이벤트를 우선 배치해 사업 주제 정체성 강화
+    if (focusEvents.length > 0 && (state.turn === 0 || state.turn % 2 === 0)) {
+      return focusEvents[Math.floor(state.turn / 2) % focusEvents.length];
+    }
+    return eventDeck[state.turn % eventDeck.length];
+  }
+
+  // --- 종합 경영 평가 & 랭킹보드 ---
+  function evaluateCompanyScore() {
+    const startCash = Number.isFinite(state.startCash) ? state.startCash : 12.0;
+    const startVal = Number.isFinite(state.startValuation) ? state.startValuation : 86.2;
+    const cashProfit = roundToTenth(state.cash - startCash);
+    const valGrowth = roundToTenth(state.valuation - startVal);
+    const avgDiv = averageDivisionStrength();
+    const completedMilestones = milestones.filter(function (m) { return m.isComplete(state); }).length;
+
+    const profitScore = Math.round(cashProfit * 22 + state.cash * 6);
+    const valuationScore = Math.round(valGrowth * 8 + state.valuation * 1.2);
+    const trustMoraleScore = Math.round((state.trust + state.morale) * 4.5);
+    const divisionScore = Math.round(avgDiv * 7);
+    const productMilestoneScore = state.products.length * 40 + completedMilestones * 90 + (state.turn >= MAX_QUARTERS ? 200 : 0);
+
+    const totalScore = Math.max(0, profitScore + valuationScore + trustMoraleScore + divisionScore + productMilestoneScore);
+
+    let grade = 'D';
+    if (totalScore >= 2300) grade = 'S';
+    else if (totalScore >= 1950) grade = 'A+';
+    else if (totalScore >= 1650) grade = 'A';
+    else if (totalScore >= 1350) grade = 'B';
+    else if (totalScore >= 1000) grade = 'C';
+
+    return {
+      totalScore: totalScore,
+      grade: grade,
+      cashProfit: cashProfit,
+      valGrowth: valGrowth,
+      completedMilestones: completedMilestones,
+      breakdown: [
+        { label: '이익 · 현금 성과 (' + formatSignedMoney(cashProfit) + ')', score: profitScore },
+        { label: '회사 가치 성장 (' + formatSignedMoney(valGrowth) + ')', score: valuationScore },
+        { label: '신뢰 · 팀 사기 (' + state.trust + '/' + state.morale + ')', score: trustMoraleScore },
+        { label: '사업팀 평균 역량 (' + Math.round(avgDiv) + '점)', score: divisionScore },
+        { label: '제품 · 목표 · 완주 보너스', score: productMilestoneScore }
+      ]
+    };
+  }
+
+  function loadRanking() {
+    try {
+      const parsed = JSON.parse(window.localStorage.getItem(RANKING_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRanking(list) {
+    try {
+      window.localStorage.setItem(RANKING_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function formatRankingDisplayName(mode) {
+    if (mode === 'company_only') return state.companyName;
+    if (mode === 'ceo_only') return state.ceoName;
+    if (mode === 'anonymous') return '익명 경영자';
+    return state.companyName + ' (' + state.ceoName + ')';
+  }
+
+  let currentRankingFilter = 'all';
+
+  function renderRankingModal() {
+    const list = loadRanking();
+    const filtered = currentRankingFilter === 'all'
+      ? list
+      : list.filter(function (entry) { return entry.themeId === currentRankingFilter; });
+
+    elements.rankingTableBody.replaceChildren();
+    if (filtered.length === 0) {
+      elements.rankingTable.hidden = true;
+      elements.rankingEmpty.hidden = false;
+      return;
+    }
+
+    elements.rankingTable.hidden = false;
+    elements.rankingEmpty.hidden = true;
+    filtered.forEach(function (entry, idx) {
+      const tr = document.createElement('tr');
+      if (state.rankingSubmittedId && entry.id === state.rankingSubmittedId) {
+        tr.className = 'is-current';
+      }
+      appendText(tr, 'td', '', (idx + 1) + '위');
+      appendText(tr, 'td', '', entry.displayName);
+      appendText(tr, 'td', '', entry.themeName);
+      appendText(tr, 'td', '', entry.score.toLocaleString('ko-KR') + '점');
+      appendText(tr, 'td', '', entry.grade);
+      appendText(tr, 'td', '', formatMoney(entry.cash) + ' (' + formatSignedMoney(entry.cashProfit) + ')');
+      appendText(tr, 'td', '', formatMoney(entry.valuation));
+      appendText(tr, 'td', '', entry.date);
+      elements.rankingTableBody.appendChild(tr);
+    });
+  }
+
+  function openRankingModal() {
+    renderRankingModal();
+    elements.rankingModal.hidden = false;
+  }
+
+  function closeRankingModal() {
+    elements.rankingModal.hidden = true;
+  }
+
+  let pendingThemeSelection = 'mobility_energy';
+
+  function selectThemeCard(themeId) {
+    pendingThemeSelection = BUSINESS_THEMES[themeId] ? themeId : 'mobility_energy';
+    elements.themeGrid.querySelectorAll('.theme-card').forEach(function (card) {
+      card.classList.toggle('selected', card.dataset.theme === pendingThemeSelection);
+    });
+  }
+
+  function openThemeModal(allowCancel) {
+    selectThemeCard(state.businessTheme || 'mobility_energy');
+    elements.startCompanyNameInput.value = state.companyName || 'NOVA SYSTEMS';
+    elements.startCeoNameInput.value = state.ceoName || '이도현';
+    elements.startTickerInput.value = state.ticker || 'NOVA';
+    elements.themeModalCloseBtn.hidden = !allowCancel;
+    elements.themeModal.hidden = false;
+  }
+
+  function closeThemeModal() {
+    elements.themeModal.hidden = true;
+  }
+
+  function renderEvaluationPanel() {
+    const evalData = evaluateCompanyScore();
+    elements.gameOverTitle.textContent = state.turn >= MAX_QUARTERS ? '25분기 경영 결산 완료' : '회사 운영 종료';
+    elements.evalTotalScore.textContent = evalData.totalScore.toLocaleString('ko-KR') + '점';
+    elements.evalGradeBadge.textContent = '등급 ' + evalData.grade;
+
+    elements.evalBreakdown.replaceChildren();
+    evalData.breakdown.forEach(function (item) {
+      const row = document.createElement('div');
+      row.className = 'eval-breakdown-item';
+      appendText(row, 'span', '', item.label);
+      appendText(row, 'b', '', (item.score >= 0 ? '+' : '') + item.score.toLocaleString('ko-KR') + '점');
+      elements.evalBreakdown.appendChild(row);
+    });
+
+    const mode = elements.rankingNameMode.value;
+    elements.rankingPreviewName.textContent = formatRankingDisplayName(mode);
+
+    const done = Boolean(state.rankingChoiceDone);
+    elements.submitRankingButton.disabled = done;
+    elements.skipRankingButton.disabled = done;
+    elements.rankingNameMode.disabled = done;
+    if (done) {
+      elements.rankingSubmitMsg.hidden = false;
+      elements.rankingSubmitMsg.textContent = state.rankingSubmittedId
+        ? '랭킹보드에 점수가 등록되었습니다. "랭킹보드 보기"에서 순위를 확인해 보세요.'
+        : '랭킹보드에 등록하지 않고 건너뛰었습니다.';
+    } else {
+      elements.rankingSubmitMsg.hidden = true;
+      elements.rankingSubmitMsg.textContent = '';
+    }
+  }
+
+  function makeStoryOption(title, note, effects, storyResult) {
+    return { title: title, note: note, effects: effects, storyResult: storyResult };
+  }
+
+  function createProductStoryEvent(story) {
+    const product = state.products[story.productIndex];
+    const productType = productTypes[product.type];
+    const isStrongPilot = product.marketFit >= 72;
+    const event = {
+      sector: '제품 연재',
+      division: productType.division,
+      storyType: story.phase,
+      storyProductIndex: story.productIndex
+    };
+
+    if (story.phase === 'pilot') {
+      event.title = isStrongPilot
+        ? product.name + ' 시범 주문이 생산 계획을 앞질렀습니다'
+        : product.name + ' 첫 사용 평가가 엇갈립니다';
+      event.description = isStrongPilot
+        ? product.audience + '의 주문과 문의가 함께 늘었습니다. ' + product.bottleneck + ' 문제도 풀어야 다음 약속을 지킬 수 있습니다.'
+        : product.audience + '은 ' + product.focusTradeoff + ' 점을 지적했습니다. ' + product.bottleneck + '를 줄일지, 제품 범위를 다시 정할지 결정해야 합니다.';
+      event.options = isStrongPilot ? [
+        makeStoryOption('공급망을 보강해 생산을 늘린다', '추가 주문을 받되 부품과 검사 인력을 먼저 확보합니다.', { cash: -0.9, valuation: 1.8, trust: 2, morale: 1, division: 6 }, {
+          stage: '양산 확대', marketChange: 6, followup: 'supply',
+          feedback: '주문은 늘었고 공급망 대응을 진행 중입니다.',
+          detail: '생산 확대를 결정해 공급망과 인도 일정이 다음 과제가 됐어요.'
+        }),
+        makeStoryOption('한 지역에서 시범 판매를 이어간다', '범위를 제한해 고장률과 반복 사용 데이터를 모읍니다.', { cash: -0.45, valuation: 1.2, trust: 5, morale: 3, division: 4 }, {
+          stage: '지역 시범 운영', marketChange: 4, followup: 'quality',
+          feedback: '사용성 검증을 위해 지역 시범 운영을 이어갑니다.',
+          detail: '출시 범위를 제한하고 현장 품질을 검증하기로 했어요.'
+        }),
+        makeStoryOption('인도 약속을 늦추고 일정을 다시 공개한다', '매출 기대는 낮아져도 고객에게 변경 사유와 날짜를 알립니다.', { cash: 0.15, valuation: -0.7, trust: 3, morale: 2, division: -1 }, {
+          stage: '출시 일정 재조정', marketChange: -2, followup: 'trust',
+          feedback: '새 인도 일정을 안내하고 고객 대응을 준비 중입니다.',
+          detail: '인도 일정을 조정하고 고객 안내를 우선했어요.'
+        })
+      ] : [
+        makeStoryOption('현장 의견을 반영해 설계를 수정한다', '기능을 줄이고 반복해서 나온 불편부터 해결합니다.', { cash: -0.7, valuation: 1.0, trust: 5, morale: 3, division: 5 }, {
+          stage: '현장 요구 반영', marketChange: 7, followup: 'redesign',
+          feedback: '현장 의견을 반영한 개선 모델을 준비 중입니다.',
+          detail: '고객 의견을 반영해 제품을 다시 설계하기로 했어요.'
+        }),
+        makeStoryOption('사양을 나누고 보급형 구성을 시험한다', '가격에 민감한 고객과 고사양 고객을 분리해 반응을 봅니다.', { cash: -0.35, valuation: 0.9, trust: 2, morale: 1, division: 4 }, {
+          stage: '가격 구성 재설계', marketChange: 3, followup: 'margin',
+          feedback: '기능별 가격 구성을 시험하며 구매 장벽을 살펴봅니다.',
+          detail: '가격 구성을 나눠 실제 구매 의사를 확인하기로 했어요.'
+        }),
+        makeStoryOption('추가 투자를 멈추고 개발을 보류한다', '손실을 제한하지만 이미 기다리는 고객에게 상황을 설명해야 합니다.', { cash: 0.25, valuation: -1.0, trust: -3, morale: -2, division: -4 }, {
+          stage: '개발 보류', marketChange: -6, followup: 'cancel',
+          feedback: '개발을 보류하고 고객과 팀에 다음 계획을 설명했습니다.',
+          detail: '추가 비용을 막기 위해 프로젝트를 보류했어요.'
+        })
+      ];
+      return event;
+    }
+
+    const followups = {
+      supply: {
+        title: product.name + ' 부품 수급이 발목을 잡습니다',
+        description: '생산 확대를 결정한 뒤 핵심 부품 납기가 늦어졌습니다. 이미 안내한 인도 일정을 지키면서 공급처를 다시 짜야 합니다.',
+        options: [
+          makeStoryOption('복수 공급사를 인증한다', '검증 비용은 늘지만 한 업체의 지연에 덜 흔들립니다.', { cash: -0.65, valuation: 1.1, trust: 4, morale: 2, division: 5 }, { stage: '공급망 다변화', marketChange: 5, feedback: '공급처를 나눠 생산 변동을 줄였습니다.', detail: '복수 공급사를 인증해 생산을 안정시켰어요.' }),
+          makeStoryOption('고객별 인도 날짜를 다시 조정한다', '납기를 투명하게 안내하고 계약 물량을 나눠 출고합니다.', { cash: -0.2, valuation: 0.6, trust: 5, morale: 3, division: 3 }, { stage: '단계별 인도', marketChange: 3, feedback: '단계별 인도 계획과 고객 안내가 자리를 잡았습니다.', detail: '인도 일정을 나눠 약속을 지키기로 했어요.' }),
+          makeStoryOption('검수 인력을 줄이고 생산량을 지킨다', '당장 출고는 늘지만 불량과 반품 위험을 감수합니다.', { cash: 0.45, valuation: 1.2, trust: -8, morale: -4, division: -4 }, { stage: '품질 위험 확대', marketChange: -12, feedback: '초기 불량 문의가 늘어 출고 품질을 다시 점검하고 있습니다.', detail: '검수 축소 뒤 품질 문의가 늘어났어요.' })
+        ]
+      },
+      quality: {
+        title: product.name + ' 시범 고객이 내구성 문제를 보고했습니다',
+        description: '제한 출시 과정에서 ' + product.bottleneck + ' 문제가 반복됐습니다. 출고 전 검증과 수리 대응 중 어디에 자원을 둘까요?',
+        options: [
+          makeStoryOption('출고를 늦추고 검증 항목을 늘린다', '약속은 미루되 같은 문제의 재발을 막을 시험을 추가합니다.', { cash: -0.55, valuation: 0.8, trust: 6, morale: 3, division: 5 }, { stage: '검증 완료', marketChange: 6, feedback: '추가 시험을 통과해 수정 모델을 준비하고 있습니다.', detail: '추가 검증으로 품질 문제를 잡았어요.' }),
+          makeStoryOption('수리 부품과 현장 기술자를 먼저 보낸다', '초기 제품을 회수하지 않고 현장에서 해결합니다.', { cash: -0.35, valuation: 0.9, trust: 5, morale: 2, division: 4 }, { stage: '현장 개선 출시', marketChange: 3, feedback: '현장 수리 대응이 안정되고 재발률을 관찰 중입니다.', detail: '현장 수리팀을 투입해 고객 사용을 이어갔어요.' }),
+          makeStoryOption('문제가 생긴 고객에게만 조용히 대응한다', '비용과 일정은 지키지만 같은 문제를 겪는 고객이 늘 수 있습니다.', { cash: 0.3, valuation: 0.9, trust: -9, morale: -3, division: -3 }, { stage: '품질 신뢰 하락', marketChange: -13, feedback: '같은 문제 제보가 확산돼 대응 범위를 넓혔습니다.', detail: '제한적인 대응이 알려지며 신뢰가 떨어졌어요.' })
+        ]
+      },
+      trust: {
+        title: product.name + ' 출시 일정 변경에 고객들이 답을 요구합니다',
+        description: '출시 일정을 조정한 뒤 사전 구매자들이 환불과 새 인도 날짜를 문의하고 있습니다. 신뢰를 회복하려면 말뿐 아니라 보상과 실행이 필요합니다.',
+        options: [
+          makeStoryOption('새 일정과 환불 기준을 함께 공개한다', '불확실성을 줄이고 고객이 선택할 수 있게 합니다.', { cash: -0.5, valuation: 0.7, trust: 7, morale: 3, division: 3 }, { stage: '일정 재합의', marketChange: 5, feedback: '새 인도 기준을 공개해 문의가 줄었습니다.', detail: '일정과 환불 기준을 공개해 약속을 다시 세웠어요.' }),
+          makeStoryOption('첫 구매자에게 수리·교환 지원을 보장한다', '지원 비용은 들지만 초기 사용자의 위험을 나눕니다.', { cash: -0.8, valuation: 1.1, trust: 6, morale: 2, division: 4 }, { stage: '초기 고객 보호', marketChange: 4, feedback: '초기 고객 보호 정책이 신뢰 회복에 도움이 됐습니다.', detail: '초기 고객에게 교환과 수리 지원을 약속했어요.' }),
+          makeStoryOption('문의가 잦아들 때까지 발표를 미룬다', '당장 비용은 아끼지만 고객은 상황을 추측하게 됩니다.', { cash: 0.3, valuation: 0.8, trust: -10, morale: -4, division: -2 }, { stage: '고객 이탈', marketChange: -14, feedback: '취소와 부정적 후기가 늘어 고객 이탈이 확인됐습니다.', detail: '설명을 미룬 사이 예약 취소가 늘었어요.' })
+        ]
+      },
+      redesign: {
+        title: product.name + ' 개선 시제품을 다시 시험합니다',
+        description: '고객 의견을 반영해 바꾼 설계가 완성됐습니다. 개선 사양을 더 검증할지, 일부 고객에게 먼저 공개할지 결정하세요.',
+        options: [
+          makeStoryOption('이전 불만을 기준으로 재시험한다', '개발 기간을 더 쓰고 개선 효과를 수치로 확인합니다.', { cash: -0.45, valuation: 1.2, trust: 5, morale: 4, division: 5 }, { stage: '개선형 검증 완료', marketChange: 7, feedback: '개선 모델이 현장 시험에서 더 좋은 반응을 얻었습니다.', detail: '불만이 많았던 항목을 다시 시험해 개선 효과를 확인했어요.' }),
+          makeStoryOption('참여 고객에게 먼저 업데이트한다', '작은 그룹의 의견을 받아 빠르게 수정합니다.', { cash: -0.25, valuation: 1.4, trust: 4, morale: 3, division: 4 }, { stage: '개선형 제한 출시', marketChange: 5, feedback: '참여 고객의 재사용과 추천이 늘었습니다.', detail: '개선 버전을 참여 고객에게 먼저 공개했어요.' }),
+          makeStoryOption('요구가 많은 기능을 제외하고 출시한다', '제품 범위를 줄여 비용을 낮추되 일부 고객층을 포기합니다.', { cash: 0.15, valuation: 0.7, trust: -3, morale: 1, division: -1 }, { stage: '축소 사양 출시', marketChange: -2, feedback: '제품은 출시됐지만 일부 고객층은 다른 선택지를 찾았습니다.', detail: '출시 범위를 줄인 대신 고객층 일부를 놓쳤어요.' })
+        ]
+      },
+      margin: {
+        title: product.name + '의 가격과 유지비가 구매를 망설이게 합니다',
+        description: '시범 고객은 제품에는 관심을 보이지만 총 소유 비용을 걱정합니다. 가격을 낮출지, 유지보수 비용을 줄일지 선택해야 합니다.',
+        options: [
+          makeStoryOption('공용 부품을 늘려 원가를 낮춘다', '초기 설계 변경은 필요하지만 장기 수리비도 함께 낮춥니다.', { cash: -0.4, valuation: 1.0, trust: 4, morale: 2, division: 5 }, { stage: '가격 경쟁형 출시', marketChange: 6, feedback: '구매와 유지 비용이 낮아져 주문 전환이 늘었습니다.', detail: '공용 부품과 정비 편의로 구매 비용을 낮췄어요.' }),
+          makeStoryOption('장기 유지보수 계약을 선택지로 둔다', '판매가를 유지하며 고객이 비용을 나눠 낼 수 있게 합니다.', { cash: -0.25, valuation: 1.2, trust: 3, morale: 2, division: 4 }, { stage: '서비스 결합 출시', marketChange: 4, feedback: '유지보수 계약이 도입 장벽을 낮췄습니다.', detail: '제품과 정비를 묶은 계약으로 구매 부담을 분산했어요.' }),
+          makeStoryOption('프리미엄 고객에게만 판매한다', '수익성은 높일 수 있지만 시장 규모와 접근성을 포기합니다.', { cash: 0.3, valuation: 1.1, trust: -2, morale: -1, division: 1 }, { stage: '프리미엄 한정 출시', marketChange: -3, feedback: '수익성은 유지했지만 대중 시장 확장은 늦어졌습니다.', detail: '가격을 유지하는 대신 시장 확대를 늦췄어요.' })
+        ]
+      }
+    };
+
+    const followup = followups[story.followup];
+    if (!followup) {
+      event.title = product.name + ' 개발 보류 후속 검토';
+      event.description = '프로젝트를 멈춘 뒤 남은 부품과 팀 인력을 다른 사업에 배치해야 합니다.';
+      event.options = [
+        makeStoryOption('재사용 가능한 부품을 다른 모델에 옮긴다', '일부 개발비를 회수하고 다음 제품의 준비 시간을 줄입니다.', { cash: 0.35, valuation: 0.6, trust: 1, morale: 2, division: 2 }, { stage: '개발 종료 · 기술 이관', marketChange: 2, feedback: '일부 기술을 다음 모델에 이관했습니다.', detail: '개발을 종료하고 재사용 가능한 기술을 이관했어요.' }),
+        makeStoryOption('팀에 회고 시간을 주고 다음 계획을 세운다', '당장 실적은 없지만 같은 판단 오류를 줄입니다.', { cash: -0.2, valuation: 0.2, trust: 2, morale: 5, division: 2 }, { stage: '개발 종료 · 회고 완료', marketChange: 1, feedback: '프로젝트 회고를 마치고 다음 검증 기준을 세웠습니다.', detail: '실패 원인을 기록해 다음 제품의 검증 기준으로 삼았어요.' }),
+        makeStoryOption('매몰 비용을 이유로 다시 투자한다', '회수 불가능한 비용이 더 커질 수 있습니다.', { cash: -0.8, valuation: 0.5, trust: -3, morale: -4, division: -2 }, { stage: '개발 재개 · 위험 지속', marketChange: -5, feedback: '개발은 재개됐지만 핵심 위험이 아직 남아 있습니다.', detail: '위험을 해결하지 않은 채 추가 비용을 투입했어요.' })
+      ];
+      return event;
+    }
+
+    event.title = followup.title;
+    event.description = followup.description;
+    event.options = followup.options;
+    return event;
+  }
+
+  function addStoryNote(quarter, product, detail) {
+    state.storyNotes.unshift({
+      quarter: quarter,
+      title: product.name,
+      productName: product.name,
+      detail: detail
+    });
+    state.storyNotes = state.storyNotes.slice(0, 6);
+  }
+
+  function resolveProductStory(eventData, option, quarter) {
+    if (!eventData.storyType || !option.storyResult) return '';
+    const product = state.products[eventData.storyProductIndex];
+    if (!product) return '';
+    const storyResult = option.storyResult;
+    state.pendingStories = state.pendingStories.filter(function (story) {
+      return story.productIndex !== eventData.storyProductIndex || story.phase !== eventData.storyType;
+    });
+    product.stage = storyResult.stage;
+    product.marketFit = clampScore(product.marketFit + storyResult.marketChange);
+    product.marketFeedback = storyResult.feedback;
+    addStoryNote(quarter, product, storyResult.detail);
+    if (eventData.storyType === 'pilot' && storyResult.followup) {
+      state.pendingStories.push({
+        productIndex: eventData.storyProductIndex,
+        dueTurn: state.turn + 3,
+        phase: 'followup',
+        followup: storyResult.followup
+      });
+    }
+    return ' · ' + product.name + ' 단계: ' + product.stage + ' · 가상 시장 반응 ' + formatSignedScore(storyResult.marketChange);
+  }
+
+  function currentIssuerSharePrice() {
+    return Math.max(100, Math.round(state.valuation * 1000000000000 / SHARE_COUNT));
+  }
+
+  function renderProfile() {
+    const theme = BUSINESS_THEMES[state.businessTheme] || BUSINESS_THEMES.mobility_energy;
+    elements.companyNameLabel.textContent = state.companyName;
+    if (elements.businessThemeLabel) {
+      elements.businessThemeLabel.textContent = '사업 주제 · ' + theme.name;
+    }
+    elements.ceoNameLabel.textContent = state.ceoName;
+    elements.issuerName.textContent = state.companyName;
+    elements.issuerTicker.textContent = state.ticker;
+    elements.issuerPrice.textContent = formatWon(currentIssuerSharePrice());
+    elements.issuerChange.textContent = (state.issuerChange > 0 ? '▲ +' : state.issuerChange < 0 ? '▼ ' : '— ') +
+      Math.abs(state.issuerChange).toFixed(1) + '%';
+    elements.issuerChange.dataset.direction = state.issuerChange > 0 ? 'up' : state.issuerChange < 0 ? 'down' : 'flat';
+    elements.issuerValuation.textContent = formatMoney(state.valuation);
+  }
+
+  function populateProfileForm() {
+    elements.companyNameInput.value = state.companyName;
+    elements.ceoNameInput.value = state.ceoName;
+    elements.tickerInput.value = state.ticker;
+  }
+
+  function appendText(parent, tagName, className, text) {
+    const node = document.createElement(tagName);
+    if (className) node.className = className;
+    node.textContent = text;
+    parent.appendChild(node);
+    return node;
+  }
+
+  function renderChoices(eventData) {
+    elements.decisionOptions.replaceChildren();
+
+    eventData.options.forEach(function (option, index) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'choice-button';
+      button.dataset.optionIndex = String(index);
+      button.setAttribute('aria-label', (index + 1) + '번: ' + option.title + '. ' + option.note);
+
+      appendText(button, 'span', 'choice-number', String(index + 1));
+      const copy = document.createElement('span');
+      copy.className = 'choice-copy';
+      appendText(copy, 'strong', '', option.title);
+      appendText(copy, 'small', '', option.note);
+      button.appendChild(copy);
+      appendText(button, 'span', 'choice-arrow', '›');
+      elements.decisionOptions.appendChild(button);
+    });
+  }
+
+  function renderDivisions() {
+    DIVISION_KEYS.forEach(function (key) {
+      const row = elements.divisionList.querySelector('[data-division="' + key + '"]');
+      const value = state.divisions[key];
+      row.querySelector('.division-score').textContent = String(value);
+      const track = row.querySelector('[role="progressbar"]');
+      track.setAttribute('aria-valuenow', String(value));
+      track.querySelector('span').style.setProperty('--fill', String(value / 100));
+    });
+  }
+
+  function renderTrajectory() {
+    const values = state.history.slice(-12);
+    const minValue = Math.min.apply(null, values);
+    const maxValue = Math.max.apply(null, values);
+    const range = Math.max(1, maxValue - minValue);
+    const points = values.map(function (value, index) {
+      const x = values.length === 1 ? 232 : 8 + (224 * index / (values.length - 1));
+      const y = 72 - ((value - minValue) / range) * 54;
+      return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10 };
+    });
+    const path = points.map(function (point, index) {
+      return (index === 0 ? 'M' : 'L') + point.x + ' ' + point.y;
+    }).join(' ');
+    const lastPoint = points[points.length - 1];
+
+    elements.valuationPath.setAttribute('d', path);
+    elements.valuationPoint.setAttribute('cx', String(lastPoint.x));
+    elements.valuationPoint.setAttribute('cy', String(lastPoint.y));
+    elements.chartCaption.textContent = state.turn === 0
+      ? '첫 결정 뒤부터 기록됩니다.'
+      : '최근 ' + values.length + '분기 · 누적 ' + state.turn + '분기';
+    document.getElementById('chartDescription').textContent =
+      '회사 가치가 ' + formatMoney(values[0]) + '에서 ' + formatMoney(state.valuation) + '로 변했습니다.';
+  }
+
+  function renderLog() {
+    elements.decisionLog.replaceChildren();
+    elements.logCount.textContent = state.turn + '분기 기록';
+
+    if (state.log.length === 0) {
+      appendText(elements.decisionLog, 'li', 'empty-log', '아직 결정 기록이 없습니다.');
+      return;
+    }
+
+    state.log.forEach(function (entry) {
+      const item = document.createElement('li');
+      appendText(item, 'span', 'log-quarter', entry.quarter);
+      const detail = document.createElement('span');
+      detail.className = 'log-detail';
+      appendText(detail, 'strong', '', entry.choice);
+      appendText(detail, 'span', '', entry.event + ' · ' + entry.result);
+      item.appendChild(detail);
+      elements.decisionLog.appendChild(item);
+    });
+  }
+
+  function renderStoryThread() {
+    elements.storyThreadLog.replaceChildren();
+    const pendingStory = state.pendingStories
+      .slice()
+      .sort(function (left, right) { return left.dueTurn - right.dueTurn; })[0];
+    if (pendingStory) {
+      const product = state.products[pendingStory.productIndex];
+      elements.storyThreadStatus.textContent = product.name + ' · 다음 장은 ' +
+        formatQuarter(pendingStory.dueTurn) + '에 이어집니다.';
+    } else if (state.storyNotes.length > 0) {
+      elements.storyThreadStatus.textContent = state.storyNotes[0].productName +
+        ' 이야기가 이어집니다. 선택 결과가 다음 분기 사건으로 돌아올 수 있어요.';
+    } else {
+      elements.storyThreadStatus.textContent = '제품을 개발하면 시범 고객 반응과 후속 사건이 분기별로 이어집니다.';
+    }
+
+    if (state.storyNotes.length === 0) {
+      appendText(elements.storyThreadLog, 'li', 'empty-story-note', '아직 이어진 제품 이야기가 없습니다.');
+      return;
+    }
+
+    state.storyNotes.slice(0, 4).forEach(function (note) {
+      const item = document.createElement('li');
+      appendText(item, 'span', 'story-note-quarter', note.quarter);
+      const detail = document.createElement('span');
+      detail.className = 'story-note-detail';
+      appendText(detail, 'strong', '', note.title);
+      appendText(detail, 'span', '', note.detail);
+      item.appendChild(detail);
+      elements.storyThreadLog.appendChild(item);
+    });
+  }
+
+  function renderMilestones() {
+    elements.milestoneList.replaceChildren();
+    let completed = 0;
+
+    milestones.forEach(function (milestone) {
+      const done = milestone.isComplete(state);
+      if (done) completed += 1;
+
+      const item = document.createElement('li');
+      if (done) item.className = 'complete';
+      appendText(item, 'span', 'milestone-check', done ? '✓' : '·');
+      const copy = document.createElement('span');
+      copy.className = 'milestone-copy';
+      appendText(copy, 'strong', '', milestone.name);
+      appendText(copy, 'span', '', milestone.detail);
+      item.appendChild(copy);
+      elements.milestoneList.appendChild(item);
+    });
+
+    elements.milestoneCount.textContent = completed + ' / ' + milestones.length + ' 완료';
+  }
+
+  function renderHealthSignal() {
+    if (state.cash < 0) {
+      elements.healthSignal.textContent = '회사가 적자입니다. 현금 흐름을 먼저 회복해야 합니다.';
+      elements.healthSignal.dataset.tone = 'warning';
+    } else if (state.cash < 5) {
+      elements.healthSignal.textContent = '현금이 빠듯합니다. 개발비와 운영비를 아껴야 합니다.';
+      elements.healthSignal.dataset.tone = 'warning';
+    } else if (state.trust < 45 || state.morale < 45) {
+      elements.healthSignal.textContent = '신뢰나 팀 사기가 낮으면 회사 성장과 수익이 둔화됩니다.';
+      elements.healthSignal.dataset.tone = 'warning';
+    } else {
+      elements.healthSignal.textContent = '지금은 큰 변동 없이 운영되고 있어요.';
+      elements.healthSignal.dataset.tone = 'steady';
+    }
+  }
+
+  function nextMarketRandom() {
+    state.marketSeed = (Math.imul(state.marketSeed, 1664525) + 1013904223) >>> 0;
+    return state.marketSeed / 4294967296;
+  }
+
+  function updateMarketPrices(eventData) {
+    marketSecurities.forEach(function (security) {
+      const ticker = security.ticker;
+      const previousPrice = state.stockPrices[ticker];
+      const sectorStrength = state.divisions[security.division];
+      const marketNoise = nextMarketRandom() * 7 - 3.5;
+      const sectorTrend = (sectorStrength - 50) * 0.035;
+      const trustTrend = (state.trust - 50) * 0.018;
+      const eventSignal = security.division === eventData.division ? 1.4 : 0;
+      const changePercent = Math.max(-9, Math.min(9, marketNoise + sectorTrend + trustTrend + eventSignal));
+      const nextPrice = Math.max(100, Math.round(previousPrice * (1 + changePercent / 100)));
+
+      state.stockPrices[ticker] = nextPrice;
+      state.stockChanges[ticker] = roundToTenth((nextPrice - previousPrice) / previousPrice * 100);
+    });
+
+    elements.marketStatus.textContent = '이번 분기 결과가 ' + state.companyName + ' 주가에 반영됐어요.';
+    elements.marketStatus.dataset.tone = 'normal';
+  }
+
+  function designProductModel(event) {
+    event.preventDefault();
+    if (state.isGameOver) return;
+    const form = elements.productForm;
+    const name = elements.productNameInput.value.trim();
+    const type = elements.productTypeInput.value;
+    const focus = elements.productFocusInput.value;
+    elements.productNameInput.setCustomValidity(name ? '' : '제품 이름을 입력해 주세요.');
+    if (!form.reportValidity()) return;
+
+    if (state.products.length >= 100) {
+      elements.productStatus.textContent = '제품 기록 공간이 꽉 찼습니다. 기록을 보관한 뒤 새 회사를 시작해 주세요.';
+      elements.productStatus.dataset.tone = 'warning';
+      return;
+    }
+
+    const productType = productTypes[type];
+    const productFocus = productFocuses[focus];
+    if (!productType || !productFocus) {
+      elements.productStatus.textContent = '제품 종류와 개발 방향을 확인해 주세요.';
+      elements.productStatus.dataset.tone = 'warning';
+      return;
+    }
+
+    const decisionQuarter = formatQuarter(state.turn);
+    const previousValuation = state.valuation;
+    const cashFlow = operatingFlow();
+    const developmentCost = productDevelopmentCost(productType, productFocus);
+    const usedDebt = state.cash + cashFlow < developmentCost;
+    const valuationGrowth = quarterlyValuationGrowth();
+    const productValue = strongerOutcome(productType.value);
+    const focusEffects = {
+      valuation: strongerOutcome(productFocus.valuation),
+      trust: strongerScoreOutcome(productFocus.trust),
+      morale: strongerScoreOutcome(productFocus.morale),
+      division: strongerScoreOutcome(productFocus.division)
+    };
+    const previousTrust = state.trust;
+    const previousMorale = state.morale;
+    const previousDivisionStrength = state.divisions[productType.division];
+    state.cash = roundToTenth(state.cash + cashFlow - developmentCost);
+    state.valuation = Math.max(0, roundToTenth(state.valuation + valuationGrowth + productValue + focusEffects.valuation));
+    state.issuerChange = roundToTenth((state.valuation - previousValuation) / previousValuation * 100);
+    state.trust = clampScore(state.trust + focusEffects.trust);
+    state.morale = clampScore(state.morale + focusEffects.morale);
+    state.divisions[productType.division] = clampScore(state.divisions[productType.division] + focusEffects.division);
+    const marketSignal = productMarketSignal(productType, productFocus, state);
+    focusEffects.trust = state.trust - previousTrust;
+    focusEffects.morale = state.morale - previousMorale;
+    focusEffects.division = state.divisions[productType.division] - previousDivisionStrength;
+    const product = {
+      name: name,
+      type: type,
+      focus: focus,
+      quarter: decisionQuarter,
+      spec: productFocus.spec,
+      cost: developmentCost,
+      valuation: productValue + focusEffects.valuation,
+      audience: productType.audience,
+      technology: productType.technology,
+      developmentPlan: productType.developmentPlan,
+      bottleneck: productType.bottleneck,
+      focusTradeoff: productFocus.tradeoff,
+      stage: '시제품 개발',
+      marketFit: marketSignal.score,
+      marketFeedback: marketSignal.feedback
+    };
+    state.products.push(product);
+    state.pendingStories.push({
+      productIndex: state.products.length - 1,
+      dueTurn: state.turn + 2,
+      phase: 'pilot'
+    });
+    addStoryNote(decisionQuarter, product, '시제품 개발을 시작했어요. 시범 고객 평가가 다음 장을 결정합니다.');
+    state.productSerial += 1;
+    updateMarketPrices({ division: productType.division });
+    state.history.push(state.valuation);
+    state.turn += 1;
+    updateGameOverState();
+
+    const result = name + ' 개발을 시작했어요. 개발비 ' + formatMoney(developmentCost) +
+      (usedDebt ? ' (적자 부채 조달)' : '') +
+      ' · 회사 가치 ' + formatSignedMoney(roundToTenth(valuationGrowth + productValue + focusEffects.valuation)) +
+      ' · 고객 신뢰 ' + formatSignedScore(focusEffects.trust) +
+      ' · 팀 사기 ' + formatSignedScore(focusEffects.morale) +
+      ' · ' + divisionNames[productType.division] + ' 역량 ' + formatSignedScore(focusEffects.division) +
+      ' · 가상 출시 반응 ' + marketSignal.score + ' / 100';
+    state.lastResult = decisionQuarter + ' 결과: ' + result;
+    state.log.unshift({
+      quarter: decisionQuarter,
+      event: '신제품 개발',
+      choice: name + ' (' + productType.name + ')',
+      result: '개발비 ' + formatMoney(developmentCost) + ', 고객 신뢰 ' + formatSignedScore(focusEffects.trust) +
+        ', 팀 사기 ' + formatSignedScore(focusEffects.morale)
+    });
+    state.log = state.log.slice(0, 8);
+    state.history = state.history.slice(-36);
+
+    elements.productStatus.textContent = result + '. 다음 분기로 넘어갑니다.';
+    elements.productStatus.dataset.tone = 'normal';
+    form.reset();
+    render();
+    saveState();
+  }
+
+  function render() {
+    const eventData = currentEvent();
+    renderProfile();
+    elements.quarterLabel.textContent = state.turn >= MAX_QUARTERS ? '25분기 결산 완료' : formatQuarter(state.turn);
+    elements.quarterProgressBadge.textContent = state.turn >= MAX_QUARTERS
+      ? MAX_QUARTERS + ' / ' + MAX_QUARTERS + '분기 · 완료'
+      : (state.turn + 1) + ' / ' + MAX_QUARTERS + '분기';
+    elements.decisionQuarter.textContent = state.turn >= MAX_QUARTERS
+      ? 'FINAL · 25/25'
+      : formatShortQuarter(state.turn) + ' (' + (state.turn + 1) + '/' + MAX_QUARTERS + ')';
+    elements.operatingFlow.textContent = formatSignedMoney(operatingFlow());
+    elements.cashValue.textContent = formatMoney(state.cash);
+    elements.cashBlock.classList.toggle('is-debt', state.cash < 0);
+    elements.valuationValue.textContent = formatMoney(state.valuation);
+    elements.trustValue.textContent = state.trust + ' / 100';
+    elements.moraleValue.textContent = state.morale + ' / 100';
+    elements.trustBar.style.setProperty('--fill', String(state.trust / 100));
+    elements.moraleBar.style.setProperty('--fill', String(state.morale / 100));
+    elements.trustTrack.setAttribute('aria-valuenow', String(state.trust));
+    elements.moraleTrack.setAttribute('aria-valuenow', String(state.morale));
+    elements.sectorLabel.textContent = '이번 분기 · ' + eventData.sector;
+    elements.decisionTitle.textContent = eventData.title;
+    elements.decisionDescription.textContent = eventData.description;
+    elements.decisionResult.textContent = state.lastResult || '첫 결정을 내리면 결과를 여기에 남깁니다.';
+    elements.decisionOptions.hidden = state.isGameOver;
+    elements.gameOverPanel.hidden = !state.isGameOver;
+    elements.gameOverReason.textContent = state.failureReason;
+    elements.productForm.querySelectorAll('input, select, button').forEach(function (control) {
+      control.disabled = state.isGameOver;
+    });
+    if (state.isGameOver) {
+      if (state.turn >= MAX_QUARTERS) {
+        elements.decisionTitle.textContent = '25분기 경영이 끝났습니다';
+        elements.decisionDescription.textContent = '최종 이익과 회사 지표들을 종합 평가했습니다. 원하시면 랭킹보드에 기록을 올릴 수 있습니다.';
+      } else {
+        elements.decisionTitle.textContent = '회사가 문을 닫았습니다';
+        elements.decisionDescription.textContent = '이번 선택으로 더는 회사를 운영할 수 없게 됐습니다.';
+      }
+      elements.decisionResult.textContent = '최종 평가와 랭킹보드 등록 선택은 아래에 표시됩니다.';
+      elements.productStatus.textContent = '회사 운영이 종료되어 새 제품을 개발할 수 없습니다.';
+      renderEvaluationPanel();
+    }
+    renderChoices(eventData);
+    renderDivisions();
+    renderTrajectory();
+    renderLog();
+    renderStoryThread();
+    renderMilestones();
+    renderProducts();
+    renderProductBrief();
+    renderProductEstimate();
+    renderHealthSignal();
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      elements.saveStatus.textContent = '이 기기에 자동 저장됨';
+      return true;
+    } catch (error) {
+      console.error('회사 게임 상태를 저장하지 못했습니다.', error);
+      elements.saveStatus.textContent = '자동 저장에 실패했습니다. 브라우저 저장 공간을 확인해 주세요.';
+      return false;
+    }
+  }
+
+  function commitDecision(optionIndex) {
+    if (state.isGameOver) return;
+    const eventData = currentEvent();
+    const option = eventData.options[optionIndex];
+    if (!option) return;
+
+    const decisionQuarter = formatQuarter(state.turn);
+    const cashFlow = operatingFlow();
+    const previousValuation = state.valuation;
+    const valuationGrowth = quarterlyValuationGrowth();
+    const effects = {
+      cash: strongerOutcome(option.effects.cash),
+      valuation: strongerOutcome(option.effects.valuation),
+      trust: strongerScoreOutcome(option.effects.trust),
+      morale: strongerScoreOutcome(option.effects.morale),
+      division: strongerScoreOutcome(option.effects.division)
+    };
+
+    const previousTrust = state.trust;
+    const previousMorale = state.morale;
+    const previousDivisionStrength = state.divisions[eventData.division];
+    state.cash = roundToTenth(state.cash + cashFlow + effects.cash);
+    state.valuation = Math.max(0, roundToTenth(state.valuation + valuationGrowth + effects.valuation));
+    state.issuerChange = roundToTenth((state.valuation - previousValuation) / previousValuation * 100);
+    state.trust = clampScore(state.trust + effects.trust);
+    state.morale = clampScore(state.morale + effects.morale);
+    state.divisions[eventData.division] = clampScore(state.divisions[eventData.division] + effects.division);
+    effects.trust = state.trust - previousTrust;
+    effects.morale = state.morale - previousMorale;
+    effects.division = state.divisions[eventData.division] - previousDivisionStrength;
+    const storyUpdate = resolveProductStory(eventData, option, decisionQuarter);
+    updateMarketPrices(eventData);
+    state.history.push(state.valuation);
+    state.turn += 1;
+    updateGameOverState();
+
+    const result = '현금 ' + formatSignedMoney(roundToTenth(cashFlow + effects.cash)) +
+      ' · 회사 가치 ' + formatSignedMoney(roundToTenth(valuationGrowth + effects.valuation)) +
+      ' · 고객 신뢰 ' + formatSignedScore(effects.trust) +
+      ' · 팀 사기 ' + formatSignedScore(effects.morale) +
+      ' · ' + divisionNames[eventData.division] + ' 역량 ' + formatSignedScore(effects.division) +
+      storyUpdate;
+    state.lastResult = decisionQuarter + ' 결과: ' + result;
+    state.log.unshift({
+      quarter: decisionQuarter,
+      event: eventData.storyType ? eventData.title : eventData.sector + ' 브리핑',
+      choice: option.title,
+      result: '현금 ' + formatSignedMoney(roundToTenth(cashFlow + effects.cash)) + ', 고객 신뢰 ' +
+        formatSignedScore(effects.trust) + ', 팀 사기 ' + formatSignedScore(effects.morale) + storyUpdate
+    });
+    state.log = state.log.slice(0, 8);
+    state.history = state.history.slice(-36);
+
+    render();
+    saveState();
+  }
+
+  document.getElementById('companyIdentityForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const companyName = elements.companyNameInput.value.trim();
+    const ceoName = elements.ceoNameInput.value.trim();
+    const ticker = elements.tickerInput.value.trim().toUpperCase();
+    elements.companyNameInput.setCustomValidity(companyName ? '' : '회사 이름을 입력해 주세요.');
+    elements.ceoNameInput.setCustomValidity(ceoName ? '' : '대표 이름을 입력해 주세요.');
+    elements.tickerInput.value = ticker;
+    if (!document.getElementById('companyIdentityForm').reportValidity()) return;
+
+    state.companyName = companyName;
+    state.ceoName = ceoName;
+    state.ticker = ticker;
+    renderProfile();
+    elements.marketStatus.textContent = '회사 이름과 종목 코드를 저장했어요.';
+    elements.marketStatus.dataset.tone = 'normal';
+    saveState();
+  });
+
+  elements.productForm.addEventListener('submit', designProductModel);
+  elements.productTypeInput.addEventListener('change', function () {
+    renderProductBrief();
+    renderProductEstimate();
+  });
+  elements.productFocusInput.addEventListener('change', function () {
+    renderProductBrief();
+    renderProductEstimate();
+  });
+
+  document.getElementById('decisionOptions').addEventListener('click', function (event) {
+    const button = event.target.closest('button[data-option-index]');
+    if (!button || !elements.decisionOptions.contains(button)) return;
+    commitDecision(Number(button.dataset.optionIndex));
+  });
+
+  elements.restartGameButton.addEventListener('click', function () {
+    openThemeModal(true);
+  });
+
+  document.getElementById('saveButton').addEventListener('click', function () {
+    if (saveState()) {
+      elements.saveStatus.textContent = '현재 회사 상태를 이 기기에 저장했습니다.';
+    }
+  });
+
+  document.getElementById('resetButton').addEventListener('click', function () {
+    openThemeModal(true);
+  });
+
+  // 사업 주제 선택 모달 이벤트
+  elements.themeGrid.addEventListener('click', function (event) {
+    const card = event.target.closest('.theme-card');
+    if (!card) return;
+    selectThemeCard(card.dataset.theme);
+  });
+
+  elements.themeModalCloseBtn.addEventListener('click', closeThemeModal);
+
+  document.getElementById('themeSetupForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const companyInput = elements.startCompanyNameInput;
+    const ceoInput = elements.startCeoNameInput;
+    const tickerInput = elements.startTickerInput;
+    const companyName = companyInput.value.trim();
+    const ceoName = ceoInput.value.trim();
+    const ticker = tickerInput.value.trim().toUpperCase();
+    companyInput.setCustomValidity(companyName ? '' : '회사 이름을 입력해 주세요.');
+    ceoInput.setCustomValidity(ceoName ? '' : '대표 이름을 입력해 주세요.');
+    tickerInput.value = ticker;
+    if (!document.getElementById('themeSetupForm').reportValidity()) return;
+
+    const theme = BUSINESS_THEMES[pendingThemeSelection] || BUSINESS_THEMES.mobility_energy;
+    state = makeInitialState(theme.id, { companyName: companyName, ceoName: ceoName, ticker: ticker });
+    syncProductOptionsOrder();
+    elements.productTypeInput.value = theme.defaultProduct;
+    populateProfileForm();
+    elements.marketStatus.textContent = theme.name + ' 분야로 새 회사를 시작했습니다.';
+    elements.marketStatus.dataset.tone = 'normal';
+    elements.productStatus.textContent = '주력 분야(' + theme.shortName + ') 제품이 목록 상단에 [주력]으로 표시됩니다.';
+    elements.productStatus.dataset.tone = 'normal';
+    closeThemeModal();
+    render();
+    if (saveState()) elements.saveStatus.textContent = theme.name + ' 주제로 25분기 경영을 시작했습니다.';
+  });
+
+  // 랭킹보드 등록 선택 및 조회 이벤트
+  elements.rankingNameMode.addEventListener('change', function () {
+    elements.rankingPreviewName.textContent = formatRankingDisplayName(elements.rankingNameMode.value);
+  });
+
+  elements.submitRankingButton.addEventListener('click', function () {
+    if (state.rankingChoiceDone) return;
+    const evalData = evaluateCompanyScore();
+    const theme = BUSINESS_THEMES[state.businessTheme] || BUSINESS_THEMES.mobility_energy;
+    const displayName = formatRankingDisplayName(elements.rankingNameMode.value);
+    const now = new Date();
+    const dateStr = (now.getMonth() + 1) + '/' + now.getDate() + ' ' +
+      String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    const entryId = 'rk_' + now.getTime() + '_' + Math.floor(Math.random() * 1000);
+
+    const list = loadRanking();
+    list.push({
+      id: entryId,
+      displayName: displayName,
+      themeId: theme.id,
+      themeName: theme.shortName,
+      score: evalData.totalScore,
+      grade: evalData.grade,
+      cash: state.cash,
+      cashProfit: evalData.cashProfit,
+      valuation: state.valuation,
+      quarters: state.turn,
+      date: dateStr
+    });
+    list.sort(function (a, b) { return b.score - a.score; });
+    saveRanking(list.slice(0, 20));
+
+    state.rankingChoiceDone = true;
+    state.rankingSubmittedId = entryId;
+    saveState();
+    renderEvaluationPanel();
+    openRankingModal();
+  });
+
+  elements.skipRankingButton.addEventListener('click', function () {
+    if (state.rankingChoiceDone) return;
+    state.rankingChoiceDone = true;
+    state.rankingSubmittedId = null;
+    saveState();
+    renderEvaluationPanel();
+  });
+
+  elements.openRankingFromEndButton.addEventListener('click', openRankingModal);
+  elements.rankingButton.addEventListener('click', openRankingModal);
+  elements.rankingCloseBtn.addEventListener('click', closeRankingModal);
+  elements.rankingModal.addEventListener('click', function (event) {
+    if (event.target === elements.rankingModal) closeRankingModal();
+  });
+
+  elements.rankingTabs.addEventListener('click', function (event) {
+    const tab = event.target.closest('.ranking-tab');
+    if (!tab) return;
+    currentRankingFilter = tab.dataset.filter || 'all';
+    elements.rankingTabs.querySelectorAll('.ranking-tab').forEach(function (t) {
+      t.classList.toggle('active', t === tab);
+    });
+    renderRankingModal();
+  });
+
+  elements.clearRankingBtn.addEventListener('click', function () {
+    if (!window.confirm('랭킹보드의 모든 기록을 삭제할까요?')) return;
+    saveRanking([]);
+    state.rankingSubmittedId = null;
+    renderRankingModal();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      if (!elements.rankingModal.hidden) { closeRankingModal(); return; }
+      if (!elements.themeModal.hidden && !elements.themeModalCloseBtn.hidden) { closeThemeModal(); return; }
+    }
+    if (!elements.themeModal.hidden || !elements.rankingModal.hidden) return;
+    if (state.isGameOver || event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
+    if (event.target instanceof HTMLElement && (event.target.isContentEditable || /INPUT|TEXTAREA|SELECT/.test(event.target.tagName))) return;
+    if (!/^[1-3]$/.test(event.key)) return;
+    commitDecision(Number(event.key) - 1);
+  });
+
+  populateProfileForm();
+  syncProductOptionsOrder();
+  if (state.businessTheme && BUSINESS_THEMES[state.businessTheme]) {
+    elements.productTypeInput.value = BUSINESS_THEMES[state.businessTheme].defaultProduct;
+  }
+  render();
+  if (!state.themeChosen) {
+    openThemeModal(false);
+  }
+  if (!elements.saveStatus.textContent.includes('저장 자료') && !elements.saveStatus.textContent.includes('저장 공간')) {
+    elements.saveStatus.textContent = state.turn > 0 ? '저장된 회사를 불러왔어요.' : '사업 주제를 고르고 첫 분기를 시작해 보세요.';
+  }
+})();
+
+</script>
+</body>
+</html>
